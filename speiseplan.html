@@ -821,7 +821,10 @@ body {
 </div>
 
 <div class="action-bar">
-    
+    <div class="week-toggle" id="weekToggleWrap">
+        <button id="btnWeekCurrent" class="toggle-btn active" onclick="switchWeek('current')">📅 Aktuelle Woche (KW 49)</button>
+        <button id="btnWeekNext" class="toggle-btn" onclick="switchWeek('next')">⏭️ Nächste Woche (KW 50)</button>
+    </div>
     <div class="view-toggle">
         <button id="btnViewWoche" class="toggle-btn" onclick="setViewMode('woche')">📅 Ganze Woche</button>
         <button id="btnViewHeute" class="toggle-btn" onclick="setViewMode('heute')">⭐ Heute</button>
@@ -833,7 +836,7 @@ body {
             <option value="en">🇬🇧 English</option>
         </select>
     </div>
-    <a id="btnPdfDownload" href="Speiseplan_Kantine_JKI_KW49.pdf" download="Speiseplan_Kantine_JKI_KW49.pdf" class="btn-pdf-download" title="Speiseplan als PDF herunterladen">📥 Als PDF herunterladen</a>
+    <a id="btnPdfDownload" href="Speiseplan_Kantine_JKI_KW50.pdf" download="Speiseplan_Kantine_JKI_KW50.pdf" class="btn-pdf-download" title="Speiseplan als PDF herunterladen">📥 Als PDF herunterladen</a>
 </div>
 
 <div id="translationNotice" class="translation-notice" style="display: none;">
@@ -869,55 +872,55 @@ body {
 </div>
 
 <script>
-const hasNextWeek = false;
-const saturdayCutoffIso = "";
+const hasNextWeek = true;
+const saturdayCutoffIso = "2026-12-05T00:00:00";
 const kwCurrent = "49";
-const kwNext = "";
+const kwNext = "50";
 
 const fullTitleSubCurrentDE = "Kalenderwoche 49 (30.11. - 04.12.)";
 const fullTitleSubCurrentEN = "Calendar Week 49 (30.11. - 04.12.)";
-const fullTitleSubNextDE = "";
-const fullTitleSubNextEN = "";
+const fullTitleSubNextDE = "Kalenderwoche 50 (07.12. - 11.12.)";
+const fullTitleSubNextEN = "Calendar Week 50 (07.12. - 11.12.)";
 
 const fullTitleSubDE = fullTitleSubCurrentDE;
 const fullTitleSubEN = fullTitleSubCurrentEN;
 
 const wochenDatenCurrentDE = [{"tagId": 1, "wochentag": "Montag", "short": "Mo", "datum": "30.11.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Schweinefiletmedaillons", "fleisch_num": "2", "beschreibung": "in Zwiebelrahmsoße mit Schnittlauch, dazu Bohnengemüse und Spätzle", "allergene": "(A, C, G, I)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Auberginengyros", "fleisch_num": "", "beschreibung": "mit Zaziki, Feta, Fladenbrot und Krautsalat", "allergene": "(A, G, L)", "preis": "7,00", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 2, "wochentag": "Dienstag", "short": "Di", "datum": "01.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Kasslerbraten", "fleisch_num": "2", "beschreibung": "mit Sauerkraut und Kartoffelpüree", "allergene": "(G, I, J, L)", "preis": "8,50", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Gemüse-Lasagne", "fleisch_num": "", "beschreibung": "mit Zucchini & Mascarpone, dazu Salatherzen mit Zwiebelpickles & Erbsen", "allergene": "(A, G, I, L)", "preis": "7,20", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}]}, {"tagId": 3, "wochentag": "Mittwoch", "short": "Mi", "datum": "02.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Königsberger Klopse", "fleisch_num": "1", "beschreibung": "mit Kapernsauce, Reis und Rote-Bete-Salat", "allergene": "(A, C, G, I, J, L)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Gebratener Spitzkohl", "fleisch_num": "", "beschreibung": "mit Steckrübenpüree und Gremolata", "allergene": "(G)", "preis": "7,00", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 4, "wochentag": "Donnerstag", "short": "Do", "datum": "03.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Putengeschnetzeltes", "fleisch_num": "3", "beschreibung": "mit Champignons, Paprika und Möhren in Kerbelrahmsoße, dazu Kräuterreis und Blattsalat", "allergene": "(G, I, J, L)", "preis": "8,50", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Bulgur-Gemüsepfanne", "fleisch_num": "", "beschreibung": "mit Tomaten, Wurzelgemüse und Räuchertofu, dazu Blattsalat", "allergene": "(A, F, I, J, L)", "preis": "6,80", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}, {"tagId": 5, "wochentag": "Freitag", "short": "Fr", "datum": "04.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Schweineschnitzel", "fleisch_num": "2", "beschreibung": "mit Salbeisoße, Speck-Bohnen und Ofenkartoffeln", "allergene": "(A, C, G, I, L)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Bandnudeln mit Bohnengemüse der Provence", "fleisch_num": "", "beschreibung": "mit grünen Bohnen, getrockneten Tomaten, Rosmarin , Thymian und Knoblauch", "allergene": "(A, I, L)", "preis": "6,80", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}];
 const wochenDatenCurrentEN = [{"tagId": 1, "wochentag": "Monday", "short": "Mon", "datum": "30.11.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Pork fillet medallions", "fleisch_num": "2", "beschreibung": "in onion cream sauce with chives, with beans and spaetzle", "allergene": "(A, C, G, I)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Eggplant gyros", "fleisch_num": "", "beschreibung": "with tzatziki, feta, flatbread and coleslaw", "allergene": "(A, G, L)", "preis": "7,00", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 2, "wochentag": "Tuesday", "short": "Tue", "datum": "01.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Roast smoked pork", "fleisch_num": "2", "beschreibung": "with sauerkraut and mashed potatoes", "allergene": "(G, I, J, L)", "preis": "8,50", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Vegetable lasagna", "fleisch_num": "", "beschreibung": "with zucchini & mascarpone, with lettuce hearts with onion pickles & peas", "allergene": "(A, G, I, L)", "preis": "7,20", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}]}, {"tagId": 3, "wochentag": "Wednesday", "short": "Wed", "datum": "02.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Königsberger Klopse", "fleisch_num": "1", "beschreibung": "with caper sauce, rice and beetroot salad", "allergene": "(A, C, G, I, J, L)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Fried pointed cabbage", "fleisch_num": "", "beschreibung": "with turnip puree and gremolata", "allergene": "(G)", "preis": "7,00", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 4, "wochentag": "Thursday", "short": "Thu", "datum": "03.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Turkey slices", "fleisch_num": "3", "beschreibung": "with mushrooms, peppers and carrots in chervil cream sauce, with herb rice and leaf salad", "allergene": "(G, I, J, L)", "preis": "8,50", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Bulgur vegetable stir-fry", "fleisch_num": "", "beschreibung": "with tomatoes, root vegetables and smoked tofu, with leaf lettuce", "allergene": "(A, F, I, J, L)", "preis": "6,80", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}, {"tagId": 5, "wochentag": "Friday", "short": "Fri", "datum": "04.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Pork schnitzel", "fleisch_num": "2", "beschreibung": "with sage sauce, bacon beans and baked potatoes", "allergene": "(A, C, G, I, L)", "preis": "8,70", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Tagliatelle with Provence beans", "fleisch_num": "", "beschreibung": "with green beans, dried tomatoes, rosemary, thyme and garlic", "allergene": "(A, I, L)", "preis": "6,80", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}];
-const wochenDatenNextDE = [];
-const wochenDatenNextEN = [];
+const wochenDatenNextDE = [{"tagId": 1, "wochentag": "Montag", "short": "Mo", "datum": "07.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Schweinegulasch", "fleisch_num": "2", "beschreibung": "mit Ofenpaprika und Spirellinudeln", "allergene": "(A, I, L)", "preis": "8,50 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Blumenkohlcurry", "fleisch_num": "", "beschreibung": "mit gelben Linsen und Reis", "allergene": "(I, J)", "preis": "6,80 €", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}, {"tagId": 2, "wochentag": "Dienstag", "short": "Di", "datum": "08.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Bamberger Krautbraten", "fleisch_num": "1, 2", "beschreibung": "mit Hackfleisch und Weißkohl, dazu Kümmelsoße und Kartoffelpüree", "allergene": "(A, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Weiße Kartoffelpizza", "fleisch_num": "", "beschreibung": "mit Kartoffelscheiben, Zwiebelkompott, Grünkohl, frittiertem Rosmarin und Salat", "allergene": "(A, G, J, L)", "preis": "7,20 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 3, "wochentag": "Mittwoch", "short": "Mi", "datum": "09.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Seelachsfilet", "fleisch_num": "4", "beschreibung": "mit Salbei-Senfsauce, Mandelbrokkoli in und Reis", "allergene": "(D, G, H, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Linsenbratlinge", "fleisch_num": "", "beschreibung": "mit Möhren-Lauch-Gemüse und Kartoffelpüree", "allergene": "(A, G, I)", "preis": "6,80 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 4, "wochentag": "Donnerstag", "short": "Do", "datum": "10.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Lasagne al forno", "fleisch_num": "1", "beschreibung": "mit Salat", "allergene": "(A, C, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Kartoffelrösti", "fleisch_num": "", "beschreibung": "mit Zitronenquark, Möhrenpickles, Salat und gerösteten Saaten", "allergene": "(G, J, K, L)", "preis": "7,00 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 5, "wochentag": "Freitag", "short": "Fr", "datum": "11.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Schweineschnitzel", "fleisch_num": "2", "beschreibung": "mit Champignonrahm und Kartoffeln", "allergene": "(A, C, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Spaghetti aglio e olio", "fleisch_num": "", "beschreibung": "mit Knoblauch, Öl, Tomaten, Peperoni, Parmesan und Rucola", "allergene": "(A, G)", "preis": "6,80 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}];
+const wochenDatenNextEN = [{"tagId": 1, "wochentag": "Monday", "short": "Mon", "datum": "07.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Pork goulash", "fleisch_num": "2", "beschreibung": "with oven-baked peppers and spiral noodles", "allergene": "(A, I, L)", "preis": "8,50 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Cauliflower curry", "fleisch_num": "", "beschreibung": "with yellow lentils and rice", "allergene": "(I, J)", "preis": "6,80 €", "is_vegan": true, "vegan_opt": false, "vegan": true, "vegan_align": "left"}]}, {"tagId": 2, "wochentag": "Tuesday", "short": "Tue", "datum": "08.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Bamberg cabbage roast", "fleisch_num": "1, 2", "beschreibung": "with minced meat and white cabbage, with caraway sauce and mashed potatoes", "allergene": "(A, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "White potato pizza", "fleisch_num": "", "beschreibung": "with potato slices, onion compote, kale, fried rosemary and salad", "allergene": "(A, G, J, L)", "preis": "7,20 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 3, "wochentag": "Wednesday", "short": "Wed", "datum": "09.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Pollock fillet", "fleisch_num": "4", "beschreibung": "with sage mustard sauce, almond broccoli and rice", "allergene": "(D, G, H, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Lentil patties", "fleisch_num": "", "beschreibung": "with carrot and leek vegetables and mashed potatoes", "allergene": "(A, G, I)", "preis": "6,80 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 4, "wochentag": "Thursday", "short": "Thu", "datum": "10.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Lasagna al forno", "fleisch_num": "1", "beschreibung": "with salad", "allergene": "(A, C, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Potato rosti", "fleisch_num": "", "beschreibung": "with lemon curd, carrot pickles, salad and roasted seeds", "allergene": "(G, J, K, L)", "preis": "7,00 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}, {"tagId": 5, "wochentag": "Friday", "short": "Fri", "datum": "11.12.", "feiertag": false, "extra_info": "", "gerichte": [{"titel": "Pork schnitzel", "fleisch_num": "2", "beschreibung": "with mushroom cream and potatoes", "allergene": "(A, C, G, I, J, L)", "preis": "8,70 €", "is_vegan": false, "vegan_opt": false, "vegan": false, "vegan_align": "left"}, {"titel": "Spaghetti aglio e olio", "fleisch_num": "", "beschreibung": "with garlic, oil, tomatoes, chili peppers, Parmesan and rocket", "allergene": "(A, G)", "preis": "6,80 €", "is_vegan": false, "vegan_opt": true, "vegan": true, "vegan_align": "left"}]}];
 
 const wochenDatenDE = wochenDatenCurrentDE;
 const wochenDatenEN = wochenDatenCurrentEN;
 
 const specialsCurrentDE = [{"icon": "🍲", "label": "Tagessuppe:", "text": "Mediterraner Bohneneintopf mit Röstpaprika-Sellerie-Einlage (A, I, J, L)"}, {"icon": "🍮", "label": "Tagesdessert:", "text": "Grießbrei mit Erdbeersoße (A, G, L)"}];
 const specialsCurrentEN = [{"icon": "🍲", "label": "Daily soup:", "text": "Mediterranean bean stew with roasted pepper and celery (A, I, J, L)"}, {"icon": "🍮", "label": "Daily dessert:", "text": "Semolina porridge with strawberry sauce (A, G, L)"}];
-const specialsNextDE = [];
-const specialsNextEN = [];
+const specialsNextDE = [{"icon": "🍲", "label": "Tagessuppe:", "text": "Zitronige Kürbissuppe mit Kernen & Kräutern (I) – Vegan"}, {"icon": "🍮", "label": "Tagesdessert:", "text": "Pflaumenkompott mit Vanillepudding (G)"}];
+const specialsNextEN = [{"icon": "🍲", "label": "Daily soup:", "text": "Lemony pumpkin soup with seeds & herbs (I) – Vegan"}, {"icon": "🍮", "label": "Daily dessert:", "text": "Plum compote with vanilla pudding (G)"}];
 
 const specialsDE = specialsCurrentDE;
 const specialsEN = specialsCurrentEN;
 
 const allergenLegendCurrentDE = "<strong>A:</strong> Gluten &nbsp;|&nbsp; <strong>C:</strong> Eier &nbsp;|&nbsp; <strong>D:</strong> Fisch &nbsp;|&nbsp; <strong>F:</strong> Soja &nbsp;|&nbsp; <strong>G:</strong> Milch/Laktose &nbsp;|&nbsp; <strong>H:</strong> Schalenfrüchte (Nüsse) &nbsp;|&nbsp; <strong>I:</strong> Sellerie &nbsp;|&nbsp; <strong>J:</strong> Senf &nbsp;|&nbsp; <strong>K:</strong> Sesmansamen &nbsp;|&nbsp; <strong>L:</strong> Schwefeldioxid / Sulfite &nbsp;|&nbsp; <strong>E:</strong> Erdnüsse";
 const allergenLegendCurrentEN = "<strong>A:</strong> Gluten &nbsp;|&nbsp; <strong>C:</strong> Eggs &nbsp;|&nbsp; <strong>D:</strong> Fish &nbsp;|&nbsp; <strong>F:</strong> Soy &nbsp;|&nbsp; <strong>G:</strong> Milk/Lactose &nbsp;|&nbsp; <strong>H:</strong> Tree nuts &nbsp;|&nbsp; <strong>I:</strong> Celery &nbsp;|&nbsp; <strong>J:</strong> Mustard &nbsp;|&nbsp; <strong>K:</strong> Sesame seeds &nbsp;|&nbsp; <strong>L:</strong> Sulphites &nbsp;|&nbsp; <strong>E:</strong> Peanuts";
-const allergenLegendNextDE = "";
-const allergenLegendNextEN = "";
+const allergenLegendNextDE = "<strong>A:</strong> Gluten &nbsp;|&nbsp; <strong>C:</strong> Eier &nbsp;|&nbsp; <strong>D:</strong> Fisch &nbsp;|&nbsp; <strong>F:</strong> Soja &nbsp;|&nbsp; <strong>G:</strong> Milch/Laktose &nbsp;|&nbsp; <strong>H:</strong> Schalenfrüchte (Nüsse) &nbsp;|&nbsp; <strong>I:</strong> Sellerie &nbsp;|&nbsp; <strong>J:</strong> Senf &nbsp;|&nbsp; <strong>K:</strong> Sesmansamen &nbsp;|&nbsp; <strong>L:</strong> Schwefeldioxid / Sulfite &nbsp;|&nbsp; <strong>E:</strong> Erdnüsse";
+const allergenLegendNextEN = "<strong>A:</strong> Gluten &nbsp;|&nbsp; <strong>C:</strong> Eggs &nbsp;|&nbsp; <strong>D:</strong> Fish &nbsp;|&nbsp; <strong>F:</strong> Soy &nbsp;|&nbsp; <strong>G:</strong> Milk/Lactose &nbsp;|&nbsp; <strong>H:</strong> Tree nuts &nbsp;|&nbsp; <strong>I:</strong> Celery &nbsp;|&nbsp; <strong>J:</strong> Mustard &nbsp;|&nbsp; <strong>K:</strong> Sesame seeds &nbsp;|&nbsp; <strong>L:</strong> Sulphites &nbsp;|&nbsp; <strong>E:</strong> Peanuts";
 
 const allergenLegendDE = allergenLegendCurrentDE;
 const allergenLegendEN = allergenLegendCurrentEN;
 
-const hrefCurrentDE = "Speiseplan_Kantine_JKI_KW49.pdf";
-const hrefCurrentEN = "Speiseplan_Kantine_JKI_KW49_EN.pdf";
-const hrefNextDE = "";
-const hrefNextEN = "";
+const hrefCurrentDE = "Speiseplan_Kantine_JKI_KW50.pdf";
+const hrefCurrentEN = "Speiseplan_Kantine_JKI_KW50_EN.pdf";
+const hrefNextDE = "Speiseplan_Kantine_JKI_KW50.pdf";
+const hrefNextEN = "Speiseplan_Kantine_JKI_KW50_EN.pdf";
 
 const hrefDE = hrefCurrentDE;
 const hrefEN = hrefCurrentEN;
 
-const filenameCurrentDE = "Speiseplan_Kantine_JKI_KW49.pdf";
-const filenameCurrentEN = "Speiseplan_Kantine_JKI_KW49_EN.pdf";
-const filenameNextDE = "";
-const filenameNextEN = "";
+const filenameCurrentDE = "Speiseplan_Kantine_JKI_KW50.pdf";
+const filenameCurrentEN = "Speiseplan_Kantine_JKI_KW50_EN.pdf";
+const filenameNextDE = "Speiseplan_Kantine_JKI_KW50.pdf";
+const filenameNextEN = "Speiseplan_Kantine_JKI_KW50_EN.pdf";
 
 const filenameDE = filenameCurrentDE;
 const filenameEN = filenameCurrentEN;
