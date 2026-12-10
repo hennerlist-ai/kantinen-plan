@@ -1,0 +1,212 @@
+{
+  "kw": "51",
+  "year": null,
+  "_source_rdb_kw": "",
+  "_tagessuppe_rezept_id": "",
+  "_tagesdessert_rezept_id": "",
+  "zeitraum": "14.12. - 18.12.2026.",
+  "titel_zusatz": "",
+  "tagessuppe": "Klassische Linsensuppe mit Wurzelgemüse (vegan) (I, J, L) | 3,80 € | mit Knacker (2) 5,00 €",
+  "tagesdessert": "Apfeldessert mit Vanille-Zimt-Pudding (G) | 1,80 €",
+  "extra_rubriken": [],
+  "specials_delta_h": 0.0,
+  "specials_gap": 50.0,
+  "dish2_offset": 0.0,
+  "tage": [
+    {
+      "tag": "Montag",
+      "datum": "14.12.",
+      "feiertag": false,
+      "extra_info": "",
+      "extra_info_bold": false,
+      "gerichte": [
+        {
+          "titel": "Chicken Alfredo Auflauf",
+          "fleisch_num": "3",
+          "beschreibung": "überbackene Pasta mit Hähnchen, in Käse-Sahnesoße, dazu Salat",
+          "allergene": "(A, G, J, L)",
+          "preis": "8,50 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        },
+        {
+          "titel": "Gemüsecurry",
+          "fleisch_num": "",
+          "beschreibung": "mit Champignons, Zuckerschoten, Erbsen, Kohl, Lauchzwiebeln, Kokosmilch und Reis",
+          "allergene": "(I, J)",
+          "preis": "7,20 €",
+          "is_vegan": true,
+          "vegan_opt": false,
+          "vegan": true,
+          "rezept_id": ""
+        }
+      ]
+    },
+    {
+      "tag": "Dienstag",
+      "datum": "15.12.",
+      "feiertag": false,
+      "extra_info": "",
+      "extra_info_bold": false,
+      "gerichte": [
+        {
+          "titel": "Hirschgulasch",
+          "fleisch_num": "1, 5",
+          "beschreibung": "mit Kartoffelklößen und Apfel-Rotkohl",
+          "allergene": "(I, L)",
+          "preis": "8,90 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        },
+        {
+          "titel": "Falsche Entenbrust / Sellerieente",
+          "fleisch_num": "",
+          "beschreibung": "mit Kartoffelklößen, Apfel-Rotkohl und veganer Jus",
+          "allergene": "(A, F, I, L)",
+          "preis": "7,30 €",
+          "is_vegan": true,
+          "vegan_opt": false,
+          "vegan": true,
+          "rezept_id": ""
+        }
+      ]
+    },
+    {
+      "tag": "Mittwoch",
+      "datum": "16.12.",
+      "feiertag": false,
+      "extra_info": "",
+      "extra_info_bold": false,
+      "gerichte": [
+        {
+          "titel": "Seelachsfilet überbacken mit Tomaten und Zwiebeln",
+          "fleisch_num": "4",
+          "beschreibung": "dazu Kräuterreis mit Schnittlauchdip",
+          "allergene": "(D, G, I, J)",
+          "preis": "8,70 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        },
+        {
+          "titel": "Allgäuer Schupfnudelpfanne mit Beilagensalat",
+          "fleisch_num": "",
+          "beschreibung": "mit Champignons, Waldpilzen, Lauch, Zucchini und Karotten",
+          "allergene": "(A, C, G, H, I, J, L)",
+          "preis": "7,20 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        }
+      ]
+    },
+    {
+      "tag": "Donnerstag",
+      "datum": "17.12.",
+      "feiertag": false,
+      "extra_info": "",
+      "extra_info_bold": false,
+      "gerichte": [
+        {
+          "titel": "Hackbraten",
+          "fleisch_num": "1, 2",
+          "beschreibung": "mit Petersilienkartoffeln und buntem Krautsalat",
+          "allergene": "(A, C, G, I, J, L)",
+          "preis": "8,50 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        },
+        {
+          "titel": "Gerösteter Kohl mit Rote-Bete-Linsenragout",
+          "fleisch_num": "",
+          "beschreibung": "mit Spitz- und Weißkohl, dazu Sesamkartoffeln",
+          "allergene": "(F, I, K)",
+          "preis": "6,80 €",
+          "is_vegan": true,
+          "vegan_opt": false,
+          "vegan": true,
+          "rezept_id": ""
+        }
+      ]
+    },
+    {
+      "tag": "Freitag",
+      "datum": "18.12.",
+      "feiertag": false,
+      "extra_info": "",
+      "extra_info_bold": false,
+      "gerichte": [
+        {
+          "titel": "Schnitzel Wiener Art",
+          "fleisch_num": "2",
+          "beschreibung": "mit lauwarmem Kartoffelsalat, Knusperkapern und Preiselbeeren",
+          "allergene": "(A, C, J, L)",
+          "preis": "8,70 €",
+          "is_vegan": false,
+          "vegan_opt": false,
+          "vegan": false,
+          "rezept_id": ""
+        },
+        {
+          "titel": "Farfalle All'Amatriciana",
+          "fleisch_num": "",
+          "beschreibung": "mit Räuchertofu und Cashew-Parmesan",
+          "allergene": "(A, F, H)",
+          "preis": "6,50 €",
+          "is_vegan": true,
+          "vegan_opt": false,
+          "vegan": true,
+          "rezept_id": ""
+        }
+      ]
+    }
+  ],
+  "style_settings": {
+    "color_title": "#2c3e50",
+    "bold_title": true,
+    "color_desc": "#444444",
+    "bold_desc": false,
+    "color_price": "#333333",
+    "bold_price": true,
+    "color_allergens": "#666666",
+    "bold_allergens": false,
+    "color_extra": "#1e5638",
+    "bold_extra": false,
+    "color_specials": "#2c3e50",
+    "bold_specials": true,
+    "vegan_align": "left",
+    "specials_gap": 50.0
+  },
+  "rect_settings": {
+    "show": true,
+    "fill_hex": "#F5FAF9",
+    "opacity": 1.0,
+    "radius": 0.0,
+    "border_enabled": false,
+    "border_hex": "#DCE5E5",
+    "border_width": 0.5
+  },
+  "html_settings": {
+    "show_dates": true,
+    "heute_title": "Die Gerichte von heute ({wochentag})",
+    "heute_subtitle": "Frisch gekocht für Sie in der Kantine im JKI",
+    "weekend_banner": "Heute ist Wochenende – Die Kantine ist samstags und sonntags geschlossen.",
+    "weekend_title": "Schönes Wochenende!",
+    "weekend_text": "Wir wünschen Ihnen ein erholsames Wochenende und freuen uns auf Montag!",
+    "desktop_format": "grid5",
+    "mobile_format": "swipe",
+    "default_view": "auto",
+    "display_mode": "grid5",
+    "pdf_download_mode": "relative",
+    "pdf_external_url": "",
+    "kiosk_refresh_minutes": 0
+  }
+}
