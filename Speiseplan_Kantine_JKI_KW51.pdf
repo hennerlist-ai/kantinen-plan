@@ -5881,7 +5881,7 @@ endstream
 endobj
 98 0 obj
 <<
-/Length 8471
+/Length 8385
 >>
 stream
 q
@@ -6187,7 +6187,7 @@ BT
 1 0 0 1 355.1 322.4 Tm
 /F2+0 10 Tf
 12 TL
-(Allg\003uer) Tj
+(Allg\003uer Sp\003tzlepfanne mit) Tj
 T*
 ET
 0.172549 0.243137 0.313725 rg
@@ -6195,20 +6195,12 @@ BT
 1 0 0 1 355.1 310.4 Tm
 /F2+0 10 Tf
 12 TL
-(Schupfnudelpfanne mit) Tj
-T*
-ET
-0.172549 0.243137 0.313725 rg
-BT
-1 0 0 1 355.1 298.4 Tm
-/F2+0 10 Tf
-12 TL
 (Beilagensalat) Tj
 T*
 ET
 0.266667 0.266667 0.266667 rg
 BT
-1 0 0 1 355.1 284.4 Tm
+1 0 0 1 355.1 296.4 Tm
 /F3+0 8.5 Tf
 10.2 TL
 (mit Champignons\054 Waldpilzen\054) Tj
@@ -6216,7 +6208,7 @@ T*
 ET
 0.266667 0.266667 0.266667 rg
 BT
-1 0 0 1 355.1 273 Tm
+1 0 0 1 355.1 285 Tm
 /F3+0 8.5 Tf
 10.2 TL
 (Lauch\054 Zucchini und Karotten) Tj
@@ -6604,5 +6596,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-691330
+691244
 %%EOF

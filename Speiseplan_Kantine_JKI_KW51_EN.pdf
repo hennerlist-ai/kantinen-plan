@@ -5683,7 +5683,7 @@ endstream
 endobj
 98 0 obj
 <<
-/Length 9735
+/Length 9732
 >>
 stream
 q
@@ -6064,7 +6064,7 @@ BT
 1 0 0 1 355.1 323.2 Tm
 /F2+0 10 Tf
 12 TL
-(Allg\002u Schupfnudel pan) Tj
+(Allg\002u spaetzle pan with) Tj
 T*
 ET
 0.172549 0.243137 0.313725 rg
@@ -6072,7 +6072,7 @@ BT
 1 0 0 1 355.1 311.2 Tm
 /F2+0 10 Tf
 12 TL
-(with side salad) Tj
+(side salad) Tj
 T*
 ET
 0.266667 0.266667 0.266667 rg
@@ -6505,5 +6505,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-689040
+689037
 %%EOF
