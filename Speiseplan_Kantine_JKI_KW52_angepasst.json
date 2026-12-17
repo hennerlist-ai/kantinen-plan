@@ -109,9 +109,9 @@
     {
       "tag": "Donnerstag",
       "datum": "24.12.",
-      "feiertag": true,
-      "extra_info": "",
-      "extra_info_bold": false,
+      "feiertag": false,
+      "extra_info": "Weihnachten",
+      "extra_info_bold": true,
       "gerichte": [
         {
           "titel": "",
