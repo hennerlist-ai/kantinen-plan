@@ -5847,7 +5847,7 @@ endstream
 endobj
 98 0 obj
 <<
-/Length 5766
+/Length 5653
 >>
 stream
 q
@@ -6204,20 +6204,12 @@ BT
 (Weihnachten) Tj
 T*
 ET
-0.752941 0.223529 0.168627 rg
+0.117647 0.337255 0.219608 rg
 BT
-1 0 0 1 718.0592 315.2 Tm
-/F2+0 12 Tf
-14.4 TL
-(Feiertag) Tj
-T*
-ET
-0.333333 0.333333 0.333333 rg
-BT
-1 0 0 1 684.4629 299.2 Tm
-/F3+0 8.5 Tf
-10.2 TL
-(Die K\001che bleibt geschlossen\056) Tj
+1 0 0 1 705.1305 217.2 Tm
+/F4+0 7.5 Tf
+9 TL
+(1\056 Weihnachtsfeiertag) Tj
 T*
 ET
 0.172549 0.243137 0.313725 rg
@@ -6372,5 +6364,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-688161
+688048
 %%EOF

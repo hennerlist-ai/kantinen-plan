@@ -140,8 +140,8 @@
     {
       "tag": "Freitag",
       "datum": "25.12.",
-      "feiertag": true,
-      "extra_info": "",
+      "feiertag": false,
+      "extra_info": "1. Weihnachtsfeiertag",
       "extra_info_bold": false,
       "gerichte": [
         {
