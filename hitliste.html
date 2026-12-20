@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unsere Gerichte-Vielfalt &amp; Wunschgerichte-Wahl</title>
+<style>
+:root {
+    --brand-green: #215940;
+    --brand-green-light: #2e7856;
+    --brand-accent: #27ae60;
+    --brand-slate: #2c3e50;
+    --brand-gold: #d48817;
+    --brand-meat: #c0392b;
+    --bg-page: #f6faf7;
+    --card-bg: #ffffff;
+    --text-main: #1f2933;
+    --text-muted: #52606d;
+    --text-subtle: #7b8794;
+    --border-color: #dfeae2;
+    --shadow-card: 0 4px 14px rgba(33, 89, 64, 0.06);
+    --shadow-hover: 0 8px 24px rgba(33, 89, 64, 0.13);
+    --radius-card: 14px;
+    --radius-pill: 9999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.45;
+    padding: 16px 12px 56px 12px;
+    min-height: 100vh;
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* Hero & Vielfalts-Schaufenster */
+.hitliste-hero {
+    background: linear-gradient(135deg, #215940 0%, #2a6e4f 60%, #27ae60 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 26px 24px 22px 24px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(33, 89, 64, 0.18);
+}
+
+.hitliste-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.hitliste-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.4px;
+}
+
+.hitliste-subtitle {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 740px;
+    margin: 0 auto 16px auto;
+}
+
+.diversity-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.div-chip {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.div-chip:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+}
+
+.div-chip strong { font-weight: 800; }
+
+.hitliste-period {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--brand-green);
+}
+
+/* Sticky Points Status Bar */
+.sticky-points-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(33, 89, 64, 0.11);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.points-info { display: flex; align-items: center; gap: 12px; }
+
+.points-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--brand-green);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(33, 89, 64, 0.28);
+    transition: all 0.2s ease;
+}
+
+.points-circle.empty { background: var(--brand-gold); }
+.points-text-wrap { display: flex; flex-direction: column; }
+.points-text-main { font-size: 1.02rem; font-weight: 700; color: var(--brand-slate); }
+.points-text-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+.points-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.btn-reset-points {
+    background: transparent;
+    border: 1px solid #d5ded8;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-reset-points:hover { background: #f1f5f2; color: #222222; }
+
+.btn-submit-vote {
+    background: linear-gradient(135deg, var(--brand-green), var(--brand-accent));
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 0.93rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(39, 174, 96, 0.34);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-submit-vote:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(39, 174, 96, 0.44);
+}
+
+.btn-submit-vote:disabled {
+    background: #c7d1cb;
+    color: #7c8780;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* View Mode Switcher */
+.view-mode-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.view-mode-toggle {
+    display: inline-flex;
+    background: #e5efe8;
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    color: var(--brand-slate);
+    transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+    background: var(--brand-green);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(33, 89, 64, 0.25);
+}
+
+/* Filter & Search Bar */
+.control-bar {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-card);
+}
+
+.control-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-input-wrap { flex: 1; min-width: 220px; position: relative; }
+.search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: var(--text-subtle);
+}
+
+.search-input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-color);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus { border-color: var(--brand-accent); }
+
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filter-pill {
+    background: #eef4f0;
+    border: 1px solid transparent;
+    color: var(--brand-slate);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.filter-pill:hover { background: #dfece3; }
+.filter-pill.active {
+    background: var(--brand-green);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(33, 89, 64, 0.22);
+}
+
+.control-row-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 9px;
+    border-top: 1px solid #edf4ef;
+}
+
+.sort-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sort-label { font-size: 0.79rem; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+
+.sort-pill {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--brand-slate);
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.sort-pill:hover { background: #eaf3ed; border-color: var(--brand-accent); }
+.sort-pill.active { background: var(--brand-green); color: #ffffff; border-color: var(--brand-green); }
+
+.dish-count-label { font-size: 0.81rem; color: var(--text-muted); font-weight: 600; }
+
+/* Dishes Grid */
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.dish-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: var(--shadow-card);
+}
+
+.dish-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: #bed9c8;
+}
+
+.dish-card.has-points {
+    border-color: var(--brand-accent);
+    background: #f9fefb;
+}
+
+.dish-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.dish-tags-left { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+.category-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cat-fleisch { background: #fdf2f2; color: #b9382a; }
+.cat-veggie { background: #ebf9ef; color: #1f8a4c; }
+.cat-suppe { background: #fef5e7; color: #c8640a; }
+.cat-dessert { background: #f6eefb; color: #7c3aed; }
+.cat-default { background: #edf2f7; color: #4a5568; }
+
+.vegan-tag {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cooked-tag {
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.dish-points-badge {
+    background: var(--brand-gold);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    display: none;
+    white-space: nowrap;
+}
+
+.dish-card.has-points .dish-points-badge { display: inline-block; }
+
+.dish-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--brand-slate);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.dish-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: -4px;
+    margin-bottom: 13px;
+    flex-grow: 1;
+}
+
+.dish-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f4f1;
+    padding-top: 11px;
+}
+
+.counter-controls { display: flex; align-items: center; gap: 6px; }
+
+.btn-ctrl {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: #f8faf9;
+    color: var(--brand-slate);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.btn-ctrl:hover:not(:disabled) {
+    background: var(--brand-green);
+    color: #ffffff;
+    border-color: var(--brand-green);
+}
+
+.btn-ctrl:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.pts-allocated {
+    min-width: 26px;
+    text-align: center;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--brand-slate);
+}
+
+.btn-quick-max {
+    background: transparent;
+    border: 1px dashed #b4d2be;
+    color: var(--brand-green);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-quick-max:hover:not(:disabled) { background: #eaf5ed; border-color: var(--brand-accent); }
+.btn-quick-max:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Locked Standings Banner */
+.standings-locked-box {
+    background: linear-gradient(135deg, #ffffff, #f5faf7);
+    border: 1.5px dashed #b8d5c2;
+    border-radius: 16px;
+    padding: 34px 22px;
+    text-align: center;
+    margin: 18px 0;
+    box-shadow: var(--shadow-card);
+}
+
+.locked-icon { font-size: 2.7rem; margin-bottom: 10px; }
+.locked-title { font-size: 1.25rem; font-weight: 800; color: var(--brand-slate); margin-bottom: 6px; }
+.locked-desc { font-size: 0.94rem; color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+
+/* Unlocked Leaderboard */
+.lb-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.leaderboard-list { display: flex; flex-direction: column; gap: 11px; }
+
+.leaderboard-item {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 15px 18px;
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+}
+
+.rank-badge {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rank-badge.top-1 { font-size: 1.85rem; }
+.rank-badge.top-2 { font-size: 1.65rem; }
+.rank-badge.top-3 { font-size: 1.45rem; }
+
+.dish-info-col { display: flex; flex-direction: column; gap: 4px; }
+.dish-info-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.lb-title { font-size: 1.04rem; font-weight: 700; color: var(--brand-slate); }
+.lb-desc { font-size: 0.84rem; color: var(--text-muted); }
+
+.user-vote-tag {
+    background: #fef5e7;
+    color: #b7791f;
+    border: 1px solid #fbd38d;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+}
+
+.progress-wrap {
+    background: #eef3ef;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5px;
+    max-width: 480px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-green), var(--brand-accent));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+.points-stats-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.pts-val { font-size: 1.38rem; font-weight: 800; color: var(--brand-green); }
+.pts-sub { font-size: 0.76rem; color: var(--text-subtle); }
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.modal-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+}
+
+.modal-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.modal-title { font-size: 1.3rem; font-weight: 800; color: var(--brand-slate); margin-bottom: 8px; }
+.modal-text { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.45; }
+
+.modal-dish-summary {
+    background: #f6faf7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: left;
+    margin-bottom: 18px;
+    max-height: 190px;
+    overflow-y: auto;
+    font-size: 0.87rem;
+}
+
+.modal-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-secondary {
+    background: #edf1ee;
+    border: none;
+    color: #334155;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hitliste-footer {
+    text-align: center;
+    margin-top: 38px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.81rem;
+    color: var(--text-subtle);
+}
+
+@media (max-width: 640px) {
+    .hitliste-title { font-size: 1.38rem; }
+    .hitliste-hero { padding: 20px 14px 18px 14px; }
+    .sticky-points-bar { flex-direction: column; align-items: stretch; text-align: center; }
+    .points-info, .points-actions { justify-content: center; }
+    .dishes-grid { grid-template-columns: 1fr; }
+    .leaderboard-item { grid-template-columns: 34px 1fr auto; padding: 12px 13px; gap: 10px; }
+    .pts-val { font-size: 1.18rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero & Kulinarische Vielfalt -->
+    <header class="hitliste-hero">
+        <div class="hitliste-badge">🍲 Kantine im JKI • Unsere Küchen-Vielfalt</div>
+        <h1 class="hitliste-title">Unsere Gerichte-Vielfalt &amp; Wunschgerichte-Wahl</h1>
+        <p class="hitliste-subtitle">Entdecke, was unsere Küche für dich kocht – und stimme jeden Monat ab, welche Lieblingsgerichte wir wieder auf den Speiseplan setzen sollen!</p>
+        <div class="diversity-strip">
+            <button type="button" class="div-chip" onclick="jumpToCategory('Alle')">
+                🍽️ <strong>202</strong> Spezialitäten gesamt
+            </button>
+            <button type="button" class="div-chip" onclick="jumpToCategory('Hauptgerichte')">
+                ⭐ <strong>164</strong> Hauptgerichte (A &amp; B)
+            </button>
+            <button type="button" class="div-chip" onclick="jumpToCategory('Klassiker & Fleisch/Fisch')">
+                🥩 <strong>67</strong> Fleisch &amp; Fisch
+            </button>
+            <button type="button" class="div-chip" onclick="jumpToCategory('Vegetarisch & Vegan')">
+                🌱 <strong>97</strong> Veggie &amp; Vegan
+            </button>
+            <button type="button" class="div-chip" onclick="jumpToCategory('Suppen & Eintöpfe')">
+                🍲 <strong>14</strong> Suppen
+            </button>
+            <button type="button" class="div-chip" onclick="jumpToCategory('Desserts & Süßes')">
+                🍮 <strong>24</strong> Desserts
+            </button>
+        </div>
+        <span class="hitliste-period" id="periodBadge">📅 Abstimmungsrunde: Dezember 2026</span>
+    </header>
+
+    <!-- Sticky Points Status Bar -->
+    <div class="sticky-points-bar" id="pointsStickyBar">
+        <div class="points-info">
+            <div class="points-circle" id="circleRemaining">10</div>
+            <div class="points-text-wrap">
+                <span class="points-text-main" id="txtPointsMain">10 Punkte verfügbar</span>
+                <span class="points-text-sub" id="txtPointsSub">Verteile deine Punkte frei auf deine Lieblingsgerichte</span>
+            </div>
+        </div>
+        <div class="points-actions" id="barActions">
+            <button type="button" class="btn-reset-points" id="btnReset" onclick="resetAllPoints()">Zurücksetzen</button>
+            <button type="button" class="btn-submit-vote" id="btnSubmitVote" onclick="promptSubmitVote()" disabled>
+                🗳️ Stimmen abgeben (0/10)
+            </button>
+        </div>
+    </div>
+
+    <!-- View Mode Switcher -->
+    <div class="view-mode-bar">
+        <div class="view-mode-toggle">
+            <button type="button" class="mode-btn active" id="tabVoting" onclick="switchView('voting')">📝 Gerichte entdecken &amp; wählen</button>
+            <button type="button" class="mode-btn" id="tabResults" onclick="switchView('results')">🏆 Aktuelle Hitliste</button>
+        </div>
+    </div>
+
+    <!-- VOTING & SHOWCASE VIEW -->
+    <div id="viewVoting">
+        <div class="control-bar">
+            <div class="control-row-top">
+                <div class="search-input-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchBox" placeholder="Gericht oder Zutat suchen..." oninput="handleSearch(this.value)">
+                </div>
+                <div class="filter-pills" id="categoryPills">
+                    <button type="button" class="filter-pill" data-cat="Hauptgerichte" onclick="setCategoryFilter('Hauptgerichte', this)">🍽️ Hauptgerichte (164)</button>
+                    <button type="button" class="filter-pill" data-cat="Klassiker & Fleisch/Fisch" onclick="setCategoryFilter('Klassiker & Fleisch/Fisch', this)">🥩 Fleisch &amp; Fisch (67)</button>
+                    <button type="button" class="filter-pill" data-cat="Vegetarisch & Vegan" onclick="setCategoryFilter('Vegetarisch & Vegan', this)">🌱 Veggie &amp; Vegan (97)</button>
+                    <button type="button" class="filter-pill" data-cat="Suppen & Eintöpfe" onclick="setCategoryFilter('Suppen & Eintöpfe', this)">🍲 Suppen (14)</button>
+                    <button type="button" class="filter-pill" data-cat="Desserts & Süßes" onclick="setCategoryFilter('Desserts & Süßes', this)">🍮 Desserts (24)</button>
+                    <button type="button" class="filter-pill" data-cat="Alle" onclick="setCategoryFilter('Alle', this)">📋 Alle (202)</button>
+                    <button type="button" class="filter-pill" id="pillMySelection" onclick="toggleMySelection(this)">⭐ Meine Auswahl (<span id="cntMySelection">0</span>)</button>
+                </div>
+            </div>
+            <div class="control-row-bottom">
+                <div class="sort-bar">
+                    <span class="sort-label">Sortierung:</span>
+                    <button type="button" class="sort-pill active" id="sortBtn_az" onclick="setSortMode('az')">🔤 A–Z</button>
+                    <button type="button" class="sort-pill" id="sortBtn_za" onclick="setSortMode('za')">🔤 Z–A</button>
+                    <button type="button" class="sort-pill" id="sortBtn_cooked" onclick="setSortMode('cooked')">🔥 Häufig gekocht</button>
+                    <button type="button" class="sort-pill" id="sortBtn_points" onclick="setSortMode('points')">⭐ Meine Punkte</button>
+                </div>
+                <div id="dishCountDisplay" class="dish-count-label"></div>
+            </div>
+        </div>
+
+        <div class="dishes-grid" id="dishesGrid"></div>
+    </div>
+
+    <!-- RESULTS / LEADERBOARD VIEW (Fairness-Regel: erst nach eigener Stimmabgabe sichtbar!) -->
+    <div id="viewResults" style="display: none;">
+        <div class="standings-locked-box" id="lockedBox" style="display: none;">
+            <div class="locked-icon">🔒</div>
+            <h3 class="locked-title">Ergebnisse sind bis zu deiner Stimmabgabe gesperrt</h3>
+            <p class="locked-desc">
+                Für eine faire und unabhängige Wunschgerichte-Wahl schaltet sich die aktuelle Hitliste
+                sofort nach deiner persönlichen Stimmabgabe frei.
+            </p>
+            <button type="button" class="btn-submit-vote" style="margin-top: 16px;" onclick="switchView('voting')">
+                ✍️ Jetzt zuerst abstimmen
+            </button>
+        </div>
+
+        <div id="unlockedLeaderboard" style="display: none;">
+            <div style="background: #ffffff; border-radius: 14px; padding: 15px 18px; margin-bottom: 16px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="color: var(--brand-slate); font-size: 1.12rem; font-weight: 800;" id="lbHeading">Offizielle Hitliste Dezember 2026</h3>
+                    <p style="color: var(--text-muted); font-size: 0.84rem;" id="leaderboardMetaText">Lade aktuelle Stimmen...</p>
+                </div>
+                <div style="background: #e7efe9; color: var(--brand-green); font-size: 0.81rem; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill);" id="nextRoundBadge">
+                    🔄 Nächste Runde ab: 01. Januar 2027
+                </div>
+            </div>
+
+            <div id="userVoteBanner" style="display: none; background: #eaf5ed; border: 1.5px solid #b8dfc7; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.35rem;">⭐</span>
+                    <div>
+                        <div style="font-weight: 800; color: var(--brand-green); font-size: 0.93rem;">Deine Stimmen in dieser Runde:</div>
+                        <div id="userVoteSummaryText" style="color: var(--brand-slate); font-size: 0.86rem;"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-submit-vote" style="padding: 8px 16px; font-size: 0.84rem;" onclick="startEditVote()">
+                    ✏️ Stimmen anpassen
+                </button>
+            </div>
+
+            <div class="lb-filter-row" id="lbFilterRow">
+                <button type="button" class="filter-pill" data-cat="Hauptgerichte" onclick="setLeaderboardFilter('Hauptgerichte', this)">🍽️ Hauptgerichte</button>
+                <button type="button" class="filter-pill" data-cat="Klassiker & Fleisch/Fisch" onclick="setLeaderboardFilter('Klassiker & Fleisch/Fisch', this)">🥩 Fleisch &amp; Fisch</button>
+                <button type="button" class="filter-pill" data-cat="Vegetarisch & Vegan" onclick="setLeaderboardFilter('Vegetarisch & Vegan', this)">🌱 Veggie &amp; Vegan</button>
+                <button type="button" class="filter-pill" data-cat="Suppen & Eintöpfe" onclick="setLeaderboardFilter('Suppen & Eintöpfe', this)">🍲 Suppen</button>
+                <button type="button" class="filter-pill" data-cat="Desserts & Süßes" onclick="setLeaderboardFilter('Desserts & Süßes', this)">🍮 Desserts</button>
+                <button type="button" class="filter-pill" data-cat="Alle" onclick="setLeaderboardFilter('Alle', this)">📋 Alle</button>
+            </div>
+
+            <div class="leaderboard-list" id="leaderboardList"></div>
+        </div>
+    </div>
+
+    <footer class="hitliste-footer">
+        <p>Kantine im Julius Kühn-Institut • Stahnsdorfer Damm 81, 14532 Kleinmachnow</p>
+        <p style="margin-top: 4px;">Monatliche anonyme Gäste-Abstimmung (10 Stimmpunkte pro Gast/Monat) • Ergebnisse nach eigener Stimmabgabe sichtbar.</p>
+    </footer>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="voteModal">
+    <div class="modal-card">
+        <div class="modal-icon">🗳️</div>
+        <h3 class="modal-title" id="voteModalTitle">Stimmen abgeben?</h3>
+        <p class="modal-text" id="voteModalText"></p>
+        <div class="modal-dish-summary" id="modalDishSummary"></div>
+        <div class="modal-btns">
+            <button type="button" class="btn-secondary" onclick="closeModal()">Zurück &amp; Ändern</button>
+            <button type="button" class="btn-submit-vote" id="btnConfirmSubmit" onclick="executeSubmitVote()">Ja, jetzt einreichen</button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal-card">
+        <div class="modal-icon">🎉</div>
+        <h3 class="modal-title" id="successModalTitle">Vielen Dank für deine Stimme!</h3>
+        <p class="modal-text" id="successModalText">
+            Deine Stimmpunkte wurden gezählt. Die aktuelle Hitliste ist jetzt für dich freigeschaltet!
+        </p>
+        <button type="button" class="btn-submit-vote" style="margin: 0 auto;" onclick="closeSuccessAndShowResults()">
+            🏆 Zur Hitliste
+        </button>
+    </div>
+</div>
+
+<script>
+const DISHES = [{"id": "dish_asiatischehähnchengemü_a984de", "titel": "Asiatische Hähnchen-Gemüsepfanne", "beschreibung": "mit Sojasprossen, Chinakohl und Reis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_ausgelöstehähnchenkeul_1fe406", "titel": "Ausgelöste Hähnchenkeule mit Hot-Tomato-Sauce", "beschreibung": "dazu Petersilien-Kartoffeln, und Paprika-Erbsen-Mais-Gemüse", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_bambergerkrautbraten_3ede61", "titel": "Bamberger Krautbraten", "beschreibung": "mit Hackfleisch und Weißkohl, dazu Kümmelsoße und Kartoffelpüree", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_berlinerbauernpfanne_5248ca", "titel": "Berliner Bauernpfanne", "beschreibung": "mit gebratenen Knackern, Gewürzgurken, Spiegelei und grobem Senf", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_bolognesereistopf_80821d", "titel": "Bolognese Reistopf", "beschreibung": "mit Paprika, Erbsen und Möhren", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_bratwurst_96e88b", "titel": "Bratwurst", "beschreibung": "mit Apfel-Sauerkraut Kartoffel-Stampf und Soße", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_butterchicken_233b3a", "titel": "Butter Chicken", "beschreibung": "mit in Chili eingelegten Minigurken & braunem Reis mit gegrilltem Mais", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_chickenalfredoauflauf_66d1dc", "titel": "Chicken Alfredo Auflauf", "beschreibung": "überbackene Pasta mit Hähnchen, in Käse-Sahnesoße, dazu Salat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_chiliconcarne_c8bf99", "titel": "Chili con Carne", "beschreibung": "mit Reis und Blattsalat, auf Wunsch mit extra Schärfe", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_chopsuey_c72ab8", "titel": "Chop-Suey", "beschreibung": "mit gebratenen Schweinefleischstreifen, Gemüse, würziger Soja-Ingwer-Soße und Tomaten-Chili-Reis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_crispychicken_370e2d", "titel": "Crispy Chicken", "beschreibung": "mit gegrillten Drillingen, Zucchini-Zwiebel-Gemüse und Knoblauch-Parmesan-Dip", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_crispychickenburger_b70eaf", "titel": "Crispy Chicken Burger", "beschreibung": "mit Cesars Dressing, pinken Zwiebeln, Wedges, Coleslaw", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_currywurst_03e26d", "titel": "Currywurst", "beschreibung": "mit Ofenkartoffel, Kräuterquark, Tabascozwiebeln und hausgemachter Currysauce", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 5}, {"id": "dish_falscherhase_bae43d", "titel": "Falscher Hase", "beschreibung": "mit Kartoffelpüree und Erbsen-Möhren-Gemüse", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_fischragout_af98b9", "titel": "Fischragout", "beschreibung": "mit Tomaten-Zucchini-Gemüse und Mandelreis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_fishnchips_bce828", "titel": "Fish´n´Chips", "beschreibung": "Fang des Tages in Bierteig mit Pommes & Remoulade", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_fladenbrotmitgebratene_65ce45", "titel": "Fladenbrot mit gebratenem Huhn", "beschreibung": "mit Pilzen, Gurke, Tomate, Spitzkohl, Petersilie, Sumach und Hüttenkäse-Dressing", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_fleischpflanzerlmitofe_15d72d", "titel": "Fleischpflanzerl mit Ofenkartoffeln", "beschreibung": "dazu Sesamkraut und Limetten-Mayonnaise", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_frankenschnitzel_f83e2f", "titel": "Frankenschnitzel", "beschreibung": "mit Meerrettichsoße, Kartoffeln und Erbsen-Möhren-Gemüse", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gebratenesrotbarschfil_5b754e", "titel": "Gebratenes Rotbarschfilet", "beschreibung": "mit Zitronen-Thymiansoße, gebackenem Blumenkohl und Dillkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gebratenestilapiafilet_0a8bff", "titel": "Gebratenes Tilapiafilet", "beschreibung": "mit Zitronen-Thymiansoße Blumenkohl und Dillkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_geschnetzelteszürchera_4965b0", "titel": "Geschnetzeltes Zürcher Art", "beschreibung": "mit Champignons, Spätzle und Beilagensalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 5}, {"id": "dish_griechischernudelhackf_3e70e7", "titel": "Griechischer Nudel-Hackfleisch-Auflauf", "beschreibung": "mit Orzo-Nudeln, Tomaten, Erbsen & Zwiebeln, überbacken mit Mozzarella", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_grünerbohneneintopf_027198", "titel": "Grüner Bohneneintopf", "beschreibung": "mit Geflügel-Wiener und Brot auf Wunsch mit Kassler", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gulasch_d95f00", "titel": "Gulasch", "beschreibung": "mit Semmelknödel und Ofenpaprika", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gyros_887ee8", "titel": "Gyros", "beschreibung": "mit Zaziki und Paprikareis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_hackbraten_cebcc8", "titel": "Hackbraten", "beschreibung": "mit Petersilienkartoffeln und buntem Krautsalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_hamburgerschnitzel_e0bd6e", "titel": "Hamburger Schnitzel", "beschreibung": "mit Spiegelei, gebratenen Drillingen und Blattsalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_hirschgulasch_c760b3", "titel": "Hirschgulasch", "beschreibung": "mit Kartoffelklößen und Apfel-Rotkohl", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_hähnchenbrust_808e71", "titel": "Hähnchenbrust", "beschreibung": "Zucchini-Tomaten-Gemüse und Basmatireis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_hähnchenbrustfiletmits_5228e8", "titel": "Hähnchenbrustfilet mit Senf-Kräuterkruste", "beschreibung": "dazu Blattspinat und Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_hühnerfrikassee_9db821", "titel": "Hühnerfrikassee", "beschreibung": "mit Leipziger Allerlei und Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_jägerschnitzel_4a551b", "titel": "Jägerschnitzel", "beschreibung": "mit Ost-Tomatensoße und Spirellinudeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 5}, {"id": "dish_kasslerbraten_a4fc8a", "titel": "Kasslerbraten", "beschreibung": "mit Sauerkraut und Kartoffelpüree", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_klassischeblutwurst_56a2db", "titel": "Klassische Blutwurst", "beschreibung": "mit Sauerkraut und Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_krustenbraten_58c313", "titel": "Krustenbraten", "beschreibung": "mit Mandel-Brokkoli und Kräuterkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_königsbergerklopsein_43486d", "titel": "Königsberger Klopse", "beschreibung": "mit Kapernsauce, Salzkartoffeln und rote Bete-Salat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_lasagneforno_48d9b0", "titel": "Lasagne Forno", "beschreibung": "Rind & Schwein, Béchamelsauce und Käse gratiniert", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 5}, {"id": "dish_leberkäsemitspiegelei_8d565d", "titel": "Leberkäse mit Spiegelei", "beschreibung": "dazu herzhafte Bratkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_masalahähnchen_2dd7b8", "titel": "Masala Hähnchen", "beschreibung": "mit Gemüse-Curry-Soße und Basmatireis", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_matjeshausfrauenart_a24c1d", "titel": "Matjes \"Hausfrauen Art\"", "beschreibung": "mit Hausfrauensoße und gebratenen Drillingen", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_pikanteskasselermitros_689eb1", "titel": "Pikantes Kasseler mit Rosmarinkartoffeln", "beschreibung": "mit Chili-Honig-Schluppen und Brokkoli", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_putengeschnetzeltes_3c32c5", "titel": "Putengeschnetzeltes", "beschreibung": "mit Champignons, Paprika und Möhren in Kerbelrahmsoße, dazu Kräuterreis und Blattsalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_rheinischesgulasch_69fb84", "titel": "Rheinisches Gulasch", "beschreibung": "mit geschmortem Rosenkohl und Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_rinderroulade_cf428d", "titel": "Rinderroulade", "beschreibung": "mit dunkler Soße, Semmelknödeln und Apfel-Rotkohl", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schichtkohl_1b8b45", "titel": "Schichtkohl", "beschreibung": "Weißkohl mit Hackfleisch und Salzkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_schmorgurkenmitgeflüge_b3ef3a", "titel": "Schmorgurken mit Geflügelbulette", "beschreibung": "mit Tomate, Dill & Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_schnitzelwienerart_3cbf23", "titel": "Schnitzel \"Wiener Art\"", "beschreibung": "mit lauwarmem Kartoffel-Gurken-Salat, Knusperkapern und Preiselbeeren", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 14}, {"id": "dish_schnitzelmitgeschmorte_9722d1", "titel": "Schnitzel mit geschmorten Zwiebeln", "beschreibung": "dazu Kürbisrisotto", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schnitzelmitkäsepanade_4b84a2", "titel": "Schnitzel mit Käsepanade", "beschreibung": "dazu Blumenkohl, Kartoffeln und Thymian Estragon Soße", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schnitzelmitpaprikasos_302d0c", "titel": "Schnitzel mit Paprikasauce", "beschreibung": "dazu Pommes", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schweinefilet_764e4c", "titel": "Schweinefilet", "beschreibung": "sous vide gegart mit Jus, Petersilienkartoffeln und Kaisergemüse", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_schweinefiletmedaillon_bf415c", "titel": "Schweinefiletmedaillons", "beschreibung": "in Zwiebelrahmsoße mit Schnittlauch, dazu Bohnengemüse und Spätzle", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schweinefleischstreife_765834", "titel": "Schweinefleischstreifen und fränkisches Kraut", "beschreibung": "mit Bandnudeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schweinegulasch_2e7e5b", "titel": "Schweinegulasch", "beschreibung": "mit Apfelrotkohl und Salzkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_schweinekrustenbraten_efff6a", "titel": "Schweinekrustenbraten", "beschreibung": "mit Kartoffelkloß und Rotkohl", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schweineschnitzel_406bf0", "titel": "Schweineschnitzel", "beschreibung": "auf Herbstgemüse aus Pastinaken, Kohlrabi, Karotten, Zwiebeln und Kartoffeln, dazu Kräuter-Schmand-Dip", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 9}, {"id": "dish_schweineschnitzelmitzw_a28475", "titel": "Schweineschnitzel mit Zwiebelsoße", "beschreibung": "dazu Möhrengemüse und Petersilienkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_seelachsfiletgebraten_ac9b98", "titel": "Seelachsfilet gebraten", "beschreibung": "mit Estragonsoße Tomaten-Champignon-Gemüse und Salzkartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_seelachsfiletmitzitron_7b2b74", "titel": "Seelachsfilet mit Zitronenkruste", "beschreibung": "mit Tomaten & Zwiebeln, dazu Dillkartoffeln und Gurkensalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_seelachsfiletüberbacke_1890db", "titel": "Seelachsfilet überbacken mit Tomaten und Zwiebeln", "beschreibung": "dazu Kräuterreis mit Schnittlauchdip", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_soljanka_a921a2", "titel": "Soljanka", "beschreibung": "mit Putenfleisch, Rote Bete, Paprika, dazu Krustenbrot und Crème fraîche", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_spaghettibolognese_5612cc", "titel": "Spaghetti-Bolognese", "beschreibung": "mit Parmesan und Rucolatopping", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_szegedinergulasch_0f7f75", "titel": "Szegediner Gulasch", "beschreibung": "mit Kartoffeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_texmexhähnchen_5080f5", "titel": "Tex-Mex-Hähnchen", "beschreibung": "aus dem Ofen mit Mais, Bohnen und gegrillter Paprika, serviert mit Reis und Maiscreme", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_thüringerrostbrätel_eef234", "titel": "Thüringer Rostbrätel", "beschreibung": "mit Schmorzwiebeln und Kartoffelsalat", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_wurstgulasch_cd7425", "titel": "Wurst-Gulasch", "beschreibung": "aus Brat-, Jagdwurst und Salami mit Spirellinudeln", "kategorie": "Klassiker & Fleisch/Fisch", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_allgäuerschupfnudelpfa_aed619", "titel": "Allgäuer Schupfnudelpfanne", "beschreibung": "mit Champignons, Waldpilzen Lauch, Zucchini und Karotten", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_allgäuerspätzlepilzpfa_3bc181", "titel": "Allgäuer Spätzle-Pilz-Pfanne", "beschreibung": "mit Brokkoli, Tomaten und Kresse, überbacken mit Emmentaler", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_allgäuerspätzlepfannem_dce893", "titel": "Allgäuer Spätzlepfanne mit Beilagensalat", "beschreibung": "mit Champignons, Waldpilzen, Lauch, Zucchini und Karotten", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_asiatischenudelpfannem_9ba2d4", "titel": "Asiatische Nudelpfanne mit Kokosmilch", "beschreibung": "mit Tofu, Aubergine, Paprika Ingwer, Babyspinat, Koriander", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_auberginengyros_f3d916", "titel": "Auberginengyros", "beschreibung": "mit Zaziki, Feta, Fladenbrot und Krautsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_bandnudelnmitbohnengem_103fc2", "titel": "Bandnudeln mit Bohnengemüse der Provence", "beschreibung": "mit grünen Bohnen, getrockneten Tomaten, Rosmarin, Thymian und Knoblauch", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_berlinersenfeier_5bbb03", "titel": "Berliner Senfeier", "beschreibung": "in Senfsauce mit Kartoffelstampf", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_blumenkohlkäsemedaillo_208f88", "titel": "Blumenkohl-Käse-Medaillons", "beschreibung": "auf Blattsalat mit Kidneybohnen & Joghurt-Kräuterdressing", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_blumenkohlcurry_b0dbda", "titel": "Blumenkohlcurry", "beschreibung": "mit gelben Linsen und Reis", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_bohnenbulgurragout_ad9842", "titel": "Bohnen-Bulgur-Ragout", "beschreibung": "mit Champignons und veganem Aioli", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_bolognesemiträuchert_94cf3b", "titel": "Bolognese mit Räuchertofu, Champignons und Walnüssen", "beschreibung": "mit Spaghetti und Grana Padano", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_briamkretischergemüsea_7437df", "titel": "Briam – kretischer Gemüseauflauf", "beschreibung": "mit Zucchini, Tomaten, Kartoffeln Rosmarin, Thymian und Olivenöl", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_buchweizenrisottomitkü_f9b033", "titel": "Buchweizenrisotto mit Kürbis & Ziegenkäse", "beschreibung": "dazu gegrillte, rote Zwiebeln mit Chicorée-Salat, Apfelstiften & Walnüssen", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_bulgurgemüsepfanne_b9a3a7", "titel": "Bulgur-Gemüsepfanne", "beschreibung": "mit Tomaten, Wurzelgemüse und Räuchertofu, dazu Blattsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_bunterbasmatigewürzrei_892bc9", "titel": "Bunter Basmati-Gewürzreis", "beschreibung": "mit Blumenkohl, Tahinisauce Haselnuss und Gremolata", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_caponatamitreisundsala_6ae2e8", "titel": "Caponata mit Reis und Salat", "beschreibung": "Sizilianisches Gemüseragout aus Aubergine, Staudensellerie", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_chilisincarne_3a4498", "titel": "Chili sin Carne", "beschreibung": "mit Kräuterreis & Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_currywurst_389769", "titel": "Currywurst", "beschreibung": "mit Pommes & Tabascozwiebeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_falafel_d53e59", "titel": "Falafel", "beschreibung": "mit Zucchini-Tomaten-Gemüse Couscous und Kräuterquark", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_falscheentenbrustselle_848e0b", "titel": "Falsche Entenbrust / Sellerieente", "beschreibung": "mit Kartoffelklößen, Apfel-Rotkohl und veganer Jus", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_farfalleallamatriciana_7f8b8e", "titel": "Farfalle All'Amatriciana", "beschreibung": "mit Räuchertofu und Cashew-Parmesan", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_flammkuchenelsässerart_37274e", "titel": "Flammkuchen Elsässer-Art", "beschreibung": "auch als Flammkuchen mit roter Bete, Apfel & Kräuteröl", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_frischerspargel_364f2b", "titel": "Frischer Spargel", "beschreibung": "mit Sauce Hollandaise und Petersilienkartoffeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_fränkischekartoffelrol_831d06", "titel": "Fränkische Kartoffelrolle", "beschreibung": "mit Walnussrahmsoße und Rettichsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gebackenerotebetemitza_53f9c6", "titel": "Gebackene Rote Bete mit Za’tar", "beschreibung": "dazu Selleriestampf und Kichererbsen", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_gebackenercamembert_443f9f", "titel": "Gebackener Camembert", "beschreibung": "mit Preiselbeeren auf buntem Salat mit Vollkornbrot", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gebratenerfetakäse_363ad5", "titel": "Gebratener Fetakäse", "beschreibung": "mit Blattspinat, Tomatengemüse und Bandnudeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 4}, {"id": "dish_gebratenerspitzkohl_08e300", "titel": "Gebratener Spitzkohl", "beschreibung": "mit Steckrübenpüree und Kräuter-Gremolata", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_gebratenessommergemüse_3f936a", "titel": "Gebratenes Sommergemüse", "beschreibung": "mit Za'atar, Kartoffelstampf und Feta", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_gefülltepaprika_527c78", "titel": "Gefüllte Paprika", "beschreibung": "mit Reis, Feta und Zucchini in Tomatensud, dazu Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_gemüsekartoffelfrittat_02a9fb", "titel": "Gemüse-Kartoffel-Frittata", "beschreibung": "mit gemischtem Blattsalat, Kidneybohnen und Kürbiskernen", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gemüsekartoffelpfanne_27fe91", "titel": "Gemüse-Kartoffel-Pfanne", "beschreibung": "mit Räuchertofu und veganer Rucola-Carbonara auf Sojabasis", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gemüselasagne_324e55", "titel": "Gemüse-Lasagne", "beschreibung": "mit Zucchini & Mascarpone, dazu Salatherzen mit Zwiebelpickles & Erbsen", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gemüsenudelpfanne_13e5fc", "titel": "Gemüse-Nudelpfanne", "beschreibung": "leicht pikant, mit Rigatoni, div. Gemüse, Limette und Knoblauch, dazu Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gemüsecurry_1f0bf4", "titel": "Gemüsecurry", "beschreibung": "mit Champignons, Zuckerschoten, Erbsen, Kohl, Lauchzwiebeln, Kokosmilch und Reis", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gemüsefrikadellemitkrä_1ed986", "titel": "Gemüsefrikadelle mit Kräuterdip", "beschreibung": "dazu Gemüsereis", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gemüseserviettenknödel_e29751", "titel": "Gemüseserviettenknödel", "beschreibung": "mit Käse-Sahnesoße und gemischtem Blattsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gerösteterblumenkohl_d6b025", "titel": "Gerösteter Blumenkohl", "beschreibung": "Miso-Butter, Couscous und Tahinsauce", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_gerösteterkohlmitroteb_ac6650", "titel": "Gerösteter Kohl mit Rote-Bete-Linsenragout", "beschreibung": "mit Spitz- und Weißkohl, dazu Sesamkartoffeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_gewürzkohl_3ac284", "titel": "Gewürzkohl", "beschreibung": "aus Spitz- und Weißkohl mit Hokkaido-Kürbis und Fetakäse", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_gnocchimitbasilikumcre_a1abc4", "titel": "Gnocchi mit Basilikumcreme", "beschreibung": "mit Kirschtomaten, Kürbiskernen und Rucola", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_graupenrisotto_b33770", "titel": "Graupen-Risotto", "beschreibung": "mit Bärlauchpesto und konfierten Kirschtomaten", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_grillkartoffelnmitrosm_135359", "titel": "Grillkartoffeln mit Rosmarin", "beschreibung": "dazu Paprikagemüse, marinierter Tofu und Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_hefeklössemitbeerenkom_44225f", "titel": "Hefeklöße mit Beerenkompott", "beschreibung": "", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_italienischegemüsepfan_267da5", "titel": "Italienische Gemüsepfanne", "beschreibung": "mit Brokkoli, Blumenkohl, Bohnen, Champignons, Paprika, Artischocken, Rigatoni und Parmesan", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_kartoffelkohlrabigrati_2a39db", "titel": "Kartoffel-Kohlrabi-Gratin", "beschreibung": "mit Erbsen und Mais, dazu Gurkensalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kartoffelnquark_7e00d4", "titel": "Kartoffeln & Quark", "beschreibung": "Zitronen-Quark, Ofenrübchen Drillinge und Beilagensalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_kartoffelrösti_dc3d89", "titel": "Kartoffelrösti", "beschreibung": "mit Zitronenquark, Möhrenpickles, Salat und gerösteten Saaten", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_kichererbsenbrokkolira_9bbb84", "titel": "Kichererbsen-Brokkoli-Ragout", "beschreibung": "mit Ricotta und Kartoffelpüree", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_kichererbsencurrypfann_a0f32a", "titel": "Kichererbsen-Curry-Pfanne", "beschreibung": "mit Mandelreis", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_knusprigegrünkernbratl_1dfd10", "titel": "Knusprige Grünkernbratlinge", "beschreibung": "mit lauwarmem Kartoffelsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_knusprigeofenquetschka_351621", "titel": "Knusprige Ofen-Quetschkartoffeln auf Hummus", "beschreibung": "mit Gurkensalat, Kräuter-Gewürz-Pesto und Joghurt", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kohlrabispinatlasagne_f915c9", "titel": "Kohlrabi-Spinat-Lasagne", "beschreibung": "mit hausgemachtem Kräuterquark", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kumpir_d03c2b", "titel": "Kumpir", "beschreibung": "mit Kräuter-Quark, gegrilltem Ofengemüse, Couscous & Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_käsespätzle_a0222c", "titel": "Käsespätzle", "beschreibung": "\"Allgäuer Art\" mit Schmelzzwiebeln und Röstzwiebel-Crunch", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_kürbisbuttermilchcurry_4aee6a", "titel": "Kürbis-Buttermilch Curry", "beschreibung": "mit Hirse, Pink-Rettich und Koriander-Schluppen-Topping", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kürbislinsencurry_694776", "titel": "Kürbis-Linsen-Curry", "beschreibung": "mit Kokosmilch, Topping aus Granatapfelkernen und Saaten, dazu Reis", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_limettenpasta_b1eca1", "titel": "Limettenpasta", "beschreibung": "mit Erbsen, Pilzen, Walnuss-Limetten-Pesto, und Cashew-Topping", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_linsenbolognese_acaf4b", "titel": "Linsenbolognese", "beschreibung": "mit Spaghetti, auf Wunsch mit Parmesan", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_linsenbratlinge_256a4f", "titel": "Linsenbratlinge", "beschreibung": "mit Möhren-Lauch-Gemüse und Kartoffelpüree", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_linseneintopf_ab1e71", "titel": "Linseneintopf", "beschreibung": "mit Räuchertofu, Suppengemüse und Kartoffelwürfeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_linsenfalafel_5fc020", "titel": "Linsenfalafel", "beschreibung": "mit Rote-Bete-Hummus, Ofen-Wirsing und Fladenbrot", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_linsensalatmitapfelgur_962b87", "titel": "Linsensalat mit Apfel-Gurkentopping", "beschreibung": "mit Parmesanchips und Baguette", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_mediterranerbohneneint_2f2d3e", "titel": "Mediterraner Bohneneintopf", "beschreibung": "mit Röstpaprika, Gewürzgurken und Fladenbrot", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_nudelgemüseauflauf_4b8e22", "titel": "Nudel-Gemüseauflauf", "beschreibung": "aus Möhre, Lauch, Paprika Kohlrabi, Zucchini, mit Tomatensoße", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_ofengemüsemitorangenhu_b74d0e", "titel": "Ofengemüse mit Orangen-Hummus", "beschreibung": "dazu Focaccia mit Olivenöl", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_ofengemüsebowl_342a79", "titel": "Ofengemüse-Bowl", "beschreibung": "mit veganem Mandel-Ricotta Gazpacho und Petersilien-Salsa", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_ofenpolenta_13f5de", "titel": "Ofenpolenta", "beschreibung": "mit Sesamkarotten, Petersilienpesto, Rettichsalat & Kräuterquark", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_orientalischgewürzterb_a0ed7e", "titel": "Orientalisch gewürzter Basmatireis mit knusprigem Paprika-Tofu", "beschreibung": "dazu pikante Tomaten-Schmorgurke und Minz-Zaziki", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_orientalischergewürzei_a6bd02", "titel": "Orientalischer Gewürzeintopf", "beschreibung": "mit Paneer, geklopfter Gurke und Fladenbrot", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_paellamitpaprikabohnen_77fc7d", "titel": "Paella mit Paprika Bohnen und Erbsen", "beschreibung": "dazu Rucola-Salat und vegane Aioli", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_pastamitwarmerbruschet_dbd871", "titel": "Pasta mit warmer Bruschetta", "beschreibung": "mit Rucola und Parmesan", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_penneallarrabbiata_038175", "titel": "Penne all'Arrabbiata", "beschreibung": "mit Parmesan und Rucolatopping", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_pilzrisotto_7fb944", "titel": "Pilz-Risotto", "beschreibung": "mit Champignons, Pfifferlingen Salbei und Thymian, dazu Salat und Mangodressing", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_pilzragoutstroganovart_24bd77", "titel": "Pilzragout Stroganov-Art", "beschreibung": "mit Vollkorn-Spaghetti", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_polentaauflauf_34d356", "titel": "Polenta-Auflauf", "beschreibung": "mit Aubergine, Zucchini, Käse Tomate und Beilagensalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_rigatonimitbockshornkl_e31d50", "titel": "Rigatoni mit Bockshornklee-Zitronen-Sahne-Soße", "beschreibung": "mit Schnittlauchöl und Rucola", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 4}, {"id": "dish_rotebeterisotto_ecfb73", "titel": "Rote-Bete-Risotto", "beschreibung": "mit Ziegenkäse, Sprossen und Haselnüssen", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_sauerkrautzucchinischu_2bf040", "titel": "Sauerkraut-Zucchini-Schupfnudelpfanne", "beschreibung": "mit Knusper-Tofu", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_scharferreisnudelsalat_03bc5b", "titel": "Scharfer Reisnudelsalat", "beschreibung": "mit Sojahack, Gurke, Thaibasilikum und Chili-Limetten-Marinade", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schmorgemüse_5cf7db", "titel": "Schmorgemüse", "beschreibung": "mit Kardamomkartoffeln und Frischkäse-Tomatensoße", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_schmorwirsingmittomate_16f0b2", "titel": "Schmorwirsing mit Tomaten", "beschreibung": "dazu gebratenen Kräuter-Schupfnudeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_sellerieschnitzel_1ec6e4", "titel": "Sellerieschnitzel", "beschreibung": "mit veganem Champignonrahm und Kartoffeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": true, "gekocht_anzahl": 5}, {"id": "dish_sesamkarottensticksmit_6199e9", "titel": "Sesam-Karottensticks mit Puszta-Art-Soße", "beschreibung": "dazu Kräuterreis", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_sonnenblumenkernbratli_dda065", "titel": "Sonnenblumenkern-Bratling", "beschreibung": "mit Fetakäse, veganem Tsatsiki Röstkartoffeln und Krautsalat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 1}, {"id": "dish_spaghettiaglioeolio_12e758", "titel": "Spaghetti aglio e olio", "beschreibung": "mit Knoblauch, Öl, Tomaten, Peperoni, Parmesan und Rucola", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 3}, {"id": "dish_süsskartoffelkumpir_c146a2", "titel": "Süßkartoffel-Kumpir", "beschreibung": "Ofenkartoffel mit Kräuterquark Couscous und Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_süsskartoffelstampfmit_c9899f", "titel": "Süßkartoffelstampf mit geschmorten Schalotten", "beschreibung": "dazu Erbsen-Bohnen-Schoten-Salat mit Kräutern und Gewürzen", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_tagliatellemitchampign_cc7b30", "titel": "Tagliatelle mit Champignon-Zucchini-Rahmsoße", "beschreibung": "", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_tofuschnitzel_25a840", "titel": "Tofuschnitzel", "beschreibung": "mit veganem Paprikarahm und Kartoffeln", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_vegetarischelasagne_250247", "titel": "Vegetarische Lasagne", "beschreibung": "mit Räuchertofu, Champignons und Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_vegetarischesmoussaka_1d67c4", "titel": "Vegetarisches Moussaka", "beschreibung": "mit Fladenbrot und Hummus", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_vollkornfarfallemittom_160d1d", "titel": "Vollkorn-Farfalle mit Tomaten-Basilikumsoße", "beschreibung": "dazu Rote-Beete-Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_weissekartoffelpizza_15ed6d", "titel": "Weiße Kartoffelpizza", "beschreibung": "mit Kartoffelscheiben, Zwiebelkompott, Grünkohl, frittiertem Rosmarin und Salat", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_zucchinimitpolentafüll_a31aa4", "titel": "Zucchini mit Polentafüllung", "beschreibung": "gratiniert mit Parmesan", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_zwiebeltarte_05e8ba", "titel": "Zwiebeltarte", "beschreibung": "mit Gouda, gegrilltem Spitzkohl, schwarzen Linsen & eingelegtem Kürbis", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_überbackenetomaten_cb0827", "titel": "Überbackene Tomaten", "beschreibung": "mit Champignon-Zucchinireis und Basilikum-Joghurt", "kategorie": "Vegetarisch & Vegan", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_blumenkohlcremesuppe_940249", "titel": "Blumenkohlcremesuppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_grünkohleintopfmitlins_11da3a", "titel": "Grünkohleintopf mit Linsen", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_harirasuppe_46f496", "titel": "Harira-Suppe", "beschreibung": "mit Kichererbsen, Linsen und Gemüse", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_kartoffelsuppe_a573ac", "titel": "Kartoffelsuppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 6}, {"id": "dish_klassischelinsensupp_867a9c", "titel": "Klassische Linsensuppe", "beschreibung": "mit Wurzelgemüse", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_lauchkartoffelsuppe_75f9de", "titel": "Lauch-Kartoffel-Suppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_linsentomatensuppe_55ea7d", "titel": "Linsen-Tomatensuppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_linsensuppemitgeräuche_ab4136", "titel": "Linsensuppe mit geräuchertem Tofu", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_mediterranerbohneneint_816d0a", "titel": "Mediterraner Bohneneintopf mit Röstpaprika-Sellerie-Einlage", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_spargelcremesuppe_c1942d", "titel": "Spargelcremesuppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_süsskartoffelerdnussto_57fae6", "titel": "Süßkartoffel-Erdnuss-Topf", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_tomatenkarottensuppe_331f57", "titel": "Tomaten-Karotten-Suppe", "beschreibung": "mit Orangen-Sahne", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": true, "gekocht_anzahl": 2}, {"id": "dish_türkischelinsensuppe_497229", "titel": "Türkische Linsensuppe", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_zitronigekürbissuppemi_69c749", "titel": "Zitronige Kürbissuppe mit Kernen & Kräutern", "beschreibung": "", "kategorie": "Suppen & Eintöpfe", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 4}, {"id": "dish_amrumerhimmelreich_9d8c2d", "titel": "Amrumer Himmelreich", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_apfeldessertmitvanille_93d1ec", "titel": "Apfeldessert mit Vanille-Zimt-Pudding", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_apfelgrützemitpuddingp_c6f2f7", "titel": "Apfelgrütze mit Pudding & Pistazien", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_apfelkompottmitvanille_4423e2", "titel": "Apfelkompott mit Vanillesoße & Granola", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_bananenjoghurtmithafer_92467c", "titel": "Bananenjoghurt mit Haferflocken", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_birnehelene_391b2e", "titel": "Birne Helene", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_birnenragoutmitschokoc_61a8ae", "titel": "Birnenragout mit Schokocreme", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_griessbreimiterdbeerso_c705cb", "titel": "Grießbrei mit Erdbeersoße", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_indischespuddingdesser_9ed0e1", "titel": "Indisches Pudding-Dessert mit Mango, Pistazien und Kardamom", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kokosmilchreismitkirsc_fb7950", "titel": "Kokos-Milchreis mit Kirschkompott", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_kokosmilchreismitflamb_243085", "titel": "Kokosmilchreis mit flambiertem Dosenpfirsich", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_mandarinenquarkspeisem_0bb75d", "titel": "Mandarinen-Quarkspeise mit Pistazien-Crunch", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_milchreismitzuckerzimt_9844c5", "titel": "Milchreis mit Zucker & Zimt", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_pflaumenkompottmitvani_54b146", "titel": "Pflaumenkompott mit Vanillepudding", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 2}, {"id": "dish_rotegrützemitvanilleso_ffb44d", "titel": "Rote Grütze mit Vanillesoße", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 3}, {"id": "dish_schokovanillepuddingmi_04a143", "titel": "Schoko- & Vanillepudding mit gebackenem Granola", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schokoladenpuddingmitv_1e4f08", "titel": "Schokoladenpudding mit Vanillesoße und Schokoraspeln", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schokopuddingmitquitte_1ee109", "titel": "Schokopudding mit Quittenragout und Granola", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schokopuddingmittraube_923400", "titel": "Schokopudding mit Trauben und Granola", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_schwarzwälderkirschjog_5ffa47", "titel": "Schwarzwälder Kirschjoghurt", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_sizilianischermandelpu_c21784", "titel": "Sizilianischer Mandel-Pudding mit Orangen-Zimt-Ragout", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": true, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_stracciatellakirschjog_977a30", "titel": "Stracciatella-Kirsch-Joghurt", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_vanillegriesspuddingmi_b034b8", "titel": "Vanille-Grießpudding mit Preiselbeerkompott", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}, {"id": "dish_vanillepuddingmitaprik_0efdc7", "titel": "Vanillepudding mit Aprikosensoße", "beschreibung": "", "kategorie": "Desserts & Süßes", "is_vegan": false, "vegan_opt": false, "gekocht_anzahl": 1}];
+const FALLBACK_MONTH = "2026-12";
+const AUTO_MONTH = true;
+const SHOW_COOKED_COUNT = false;
+const MAX_POINTS = 10;
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4baMTMlZ1c_ekhS9SYuEbuxXIZD_vEabM71nrYJ15CfcySRnSqdK0FoFTQDSpnLXW/exec";
+const DEFAULT_FILTER = "Hauptgerichte";
+const MAIN_CATS = ["Klassiker & Fleisch/Fisch", "Vegetarisch & Vegan"];
+const MONTH_NAMES = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+function resolveActiveMonth() {
+    if (!AUTO_MONTH) return FALLBACK_MONTH;
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    return `${y}-${m}`;
+}
+
+function formatMonthLabel(ym) {
+    const parts = String(ym || "").split("-");
+    const y = parseInt(parts[0], 10) || new Date().getFullYear();
+    const m = parseInt(parts[1], 10) || 1;
+    return `${MONTH_NAMES[m] || m} ${y}`;
+}
+
+function formatNextMonthReset(ym) {
+    const parts = String(ym || "").split("-");
+    const y = parseInt(parts[0], 10) || new Date().getFullYear();
+    const m = parseInt(parts[1], 10) || 1;
+    const nm = m === 12 ? 1 : m + 1;
+    const ny = m === 12 ? y + 1 : y;
+    return `01. ${MONTH_NAMES[nm]} ${ny}`;
+}
+
+const CURRENT_MONTH = resolveActiveMonth();
+const CURRENT_MONTH_LABEL = formatMonthLabel(CURRENT_MONTH);
+const NEXT_ROUND_LABEL = formatNextMonthReset(CURRENT_MONTH);
+
+// Initiale Rangliste nur verwenden, wenn sie zum selben Monat gehört
+let INITIAL_LEADERBOARD = (CURRENT_MONTH === FALLBACK_MONTH) ? [] : [];
+let cloudLeaderboard = null; // null = noch nicht live aus Cloud geladen; Array = autoritativer Cloud-Stand
+let cloudTotalVoters = null;
+let optimisticDelta = {}; // Delta zwischen gerade abgegebener Stimme und dem zuletzt geladenen Cloud-Stand
+let lastVoteSubmitAt = 0;
+
+// State
+let allocatedPoints = {};
+let currentFilterCat = DEFAULT_FILTER;
+let currentLbFilterCat = DEFAULT_FILTER;
+let currentSearch = "";
+let currentSortMode = "az";
+let showOnlyMySelection = false;
+let userHasVoted = false;
+let userVoteSummary = {};
+
+// Storage Keys pro Monat
+const STORAGE_KEY_TOKEN = `kantine_vote_${CURRENT_MONTH}`;
+const STORAGE_KEY_POINTS = `kantine_my_points_${CURRENT_MONTH}`;
+const STORAGE_KEY_LOCAL_VOTES = `kantine_local_votes_${CURRENT_MONTH}`;
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function getDeviceFingerprint() {
+    try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 200;
+        canvas.height = 50;
+        const ctx = canvas.getContext("2d");
+        ctx.textBaseline = "top";
+        ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.fillText("KantineJKI-2026", 2, 15);
+        const canvasData = canvas.toDataURL();
+        const fpString = [
+            navigator.userAgent,
+            navigator.language,
+            screen.colorDepth,
+            screen.width + "x" + screen.height,
+            new Date().getTimezoneOffset(),
+            canvasData.slice(-50)
+        ].join("###");
+        let hash = 0;
+        for (let i = 0; i < fpString.length; i++) {
+            hash = ((hash << 5) - hash) + fpString.charCodeAt(i);
+            hash |= 0;
+        }
+        return "dev_" + Math.abs(hash).toString(16);
+    } catch (e) {
+        return "dev_fallback_" + Math.floor(Math.random() * 1e8).toString(16);
+    }
+}
+
+const VOTER_ID = getDeviceFingerprint();
+
+document.addEventListener("DOMContentLoaded", () => {
+    const pBadge = document.getElementById("periodBadge");
+    if (pBadge) pBadge.textContent = `📅 Abstimmungsrunde: ${CURRENT_MONTH_LABEL}`;
+    const lbHead = document.getElementById("lbHeading");
+    if (lbHead) lbHead.textContent = `Offizielle Hitliste ${CURRENT_MONTH_LABEL}`;
+    const nrBadge = document.getElementById("nextRoundBadge");
+    if (nrBadge) nrBadge.textContent = `🔄 Nächste Runde ab: ${NEXT_ROUND_LABEL}`;
+
+    // Standard-Filter-Pills aktiv markieren (Hauptgerichte = Essen A & B!)
+    activateCategoryPill(currentFilterCat);
+    activateLeaderboardPill(currentLbFilterCat);
+    checkVotingStatus();
+    renderDishes();
+    updatePointsBar();
+    syncLiveLeaderboardFromCloud();
+});
+
+function activateCategoryPill(cat) {
+    document.querySelectorAll("#categoryPills .filter-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.cat === cat);
+    });
+}
+
+function activateLeaderboardPill(cat) {
+    document.querySelectorAll("#lbFilterRow .filter-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.cat === cat);
+    });
+}
+
+function jumpToCategory(cat) {
+    switchView("voting");
+    currentFilterCat = cat;
+    showOnlyMySelection = false;
+    activateCategoryPill(cat);
+    renderDishes();
+    const grid = document.getElementById("viewVoting");
+    if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function syncLiveLeaderboardFromCloud() {
+    if (!GOOGLE_SCRIPT_URL) return;
+    try {
+        const sep = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        const resp = await fetch(`${GOOGLE_SCRIPT_URL}${sep}month=${encodeURIComponent(CURRENT_MONTH)}&_ts=${Date.now()}`);
+        if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.success && Array.isArray(data.leaderboard)) {
+                cloudLeaderboard = data.leaderboard;
+                cloudTotalVoters = typeof data.total_voters === "number" ? data.total_voters : null;
+                optimisticDelta = {}; // Cloud enthält nun den aktuellen Stand -> KEINE Doppelzählung!
+                if (document.getElementById("viewResults").style.display !== "none" && userHasVoted) {
+                    renderLeaderboard();
+                }
+            }
+        }
+    } catch (err) {
+        console.log("Cloud-Sync Hinweis (lokaler Fallback aktiv):", err);
+    }
+}
+
+function checkVotingStatus() {
+    const token = localStorage.getItem(STORAGE_KEY_TOKEN);
+    const savedPoints = localStorage.getItem(STORAGE_KEY_POINTS);
+    if (token || savedPoints) {
+        userHasVoted = true;
+        if (savedPoints) {
+            try {
+                userVoteSummary = JSON.parse(savedPoints) || {};
+                allocatedPoints = { ...userVoteSummary };
+            } catch (e) {}
+        }
+        switchView("results");
+    }
+}
+
+function startEditVote() {
+    switchView("voting");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getCatClass(cat) {
+    const c = String(cat || "").toLowerCase();
+    if (c.includes("fleisch") || c.includes("klassiker")) return "cat-fleisch";
+    if (c.includes("veggie") || c.includes("vegan") || c.includes("vegetarisch")) return "cat-veggie";
+    if (c.includes("suppe") || c.includes("eintopf")) return "cat-suppe";
+    if (c.includes("dessert") || c.includes("süß")) return "cat-dessert";
+    return "cat-default";
+}
+
+function matchesCatFilter(dishCat, filterCat) {
+    if (filterCat === "Alle") return true;
+    if (filterCat === "Hauptgerichte") return MAIN_CATS.includes(dishCat);
+    return dishCat === filterCat;
+}
+
+function renderDishes() {
+    const grid = document.getElementById("dishesGrid");
+    grid.innerHTML = "";
+
+    if (DISHES.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted); background: #ffffff; border-radius: 16px; border: 1.5px dashed var(--border-color);">
+                <p style="font-size: 2.8rem; margin-bottom: 10px;">🍽️</p>
+                <h3 style="font-weight: 800; color: var(--brand-slate); margin-bottom: 6px;">Noch keine Gerichte aktiv</h3>
+                <p style="font-size: 0.92rem;">Sobald Gerichte freigeschaltet sind, kannst du hier abstimmen.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const totalAllocated = Object.values(allocatedPoints).reduce((a, b) => a + b, 0);
+    const remaining = MAX_POINTS - totalAllocated;
+
+    let filtered = DISHES.filter(d => {
+        if (showOnlyMySelection) {
+            if (!allocatedPoints[d.id] || allocatedPoints[d.id] <= 0) return false;
+        } else if (!matchesCatFilter(d.kategorie, currentFilterCat)) {
+            return false;
+        }
+        if (currentSearch) {
+            const q = currentSearch.toLowerCase();
+            const text = (d.titel + " " + (d.beschreibung || "")).toLowerCase();
+            if (!text.includes(q)) return false;
+        }
+        return true;
+    });
+
+    const countDisplay = document.getElementById("dishCountDisplay");
+    if (countDisplay) {
+        const scopeHint = (!showOnlyMySelection && currentFilterCat === "Hauptgerichte")
+            ? " (Hauptgerichte A & B • Suppen & Desserts oben zuschaltbar)"
+            : "";
+        countDisplay.textContent = `${filtered.length} ${filtered.length === 1 ? "Gericht" : "Gerichte"}${scopeHint}`;
+    }
+
+    if (currentSortMode === "az") {
+        filtered.sort((a, b) => a.titel.localeCompare(b.titel, "de", { sensitivity: "base" }));
+    } else if (currentSortMode === "za") {
+        filtered.sort((a, b) => b.titel.localeCompare(a.titel, "de", { sensitivity: "base" }));
+    } else if (currentSortMode === "cooked") {
+        filtered.sort((a, b) => (b.gekocht_anzahl || 0) - (a.gekocht_anzahl || 0) || a.titel.localeCompare(b.titel, "de", { sensitivity: "base" }));
+    } else if (currentSortMode === "points") {
+        filtered.sort((a, b) => ((allocatedPoints[b.id] || 0) - (allocatedPoints[a.id] || 0)) || a.titel.localeCompare(b.titel, "de", { sensitivity: "base" }));
+    }
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 38px 20px; color: var(--text-muted); background: #ffffff; border-radius: 14px; border: 1px solid var(--border-color);">
+                <p style="font-size: 2rem; margin-bottom: 8px;">🔍</p>
+                <p style="font-weight: 700; font-size: 1.05rem;">Keine Gerichte für diese Auswahl gefunden</p>
+                <p style="font-size: 0.88rem; margin-top: 4px;">Probiere einen anderen Suchbegriff oder schalte oben auf „Alle“ um.</p>
+            </div>
+        `;
+    } else {
+        filtered.forEach(d => {
+            const pts = allocatedPoints[d.id] || 0;
+            const catClass = getCatClass(d.kategorie);
+            const veganBadge = d.is_vegan
+                ? `<span class="vegan-tag">🌱 Vegan</span>`
+                : (d.vegan_opt ? `<span class="vegan-tag">🌿 Auch vegan</span>` : "");
+            const cookedBadge = (SHOW_COOKED_COUNT && d.gekocht_anzahl >= 2)
+                ? `<span class="cooked-tag">${d.gekocht_anzahl}× im Plan</span>`
+                : "";
+
+            const card = document.createElement("div");
+            card.className = `dish-card ${pts > 0 ? "has-points" : ""}`;
+            card.innerHTML = `
+                <div>
+                    <div class="dish-header-row">
+                        <div class="dish-tags-left">
+                            <span class="category-tag ${catClass}">${escapeHtml(d.kategorie)}</span>
+                            ${veganBadge}
+                            ${cookedBadge}
+                        </div>
+                        <span class="dish-points-badge">${pts} Pkt</span>
+                    </div>
+                    <h3 class="dish-title">${escapeHtml(d.titel)}</h3>
+                    ${d.beschreibung ? `<p class="dish-desc">${escapeHtml(d.beschreibung)}</p>` : ""}
+                </div>
+                <div class="dish-footer-row">
+                    <div class="counter-controls">
+                        <button type="button" class="btn-ctrl" onclick="changePoints('${escapeHtml(d.id)}', -1)" ${pts <= 0 ? "disabled" : ""} aria-label="Einen Punkt abziehen">−</button>
+                        <span class="pts-allocated">${pts}</span>
+                        <button type="button" class="btn-ctrl" onclick="changePoints('${escapeHtml(d.id)}', 1)" ${remaining <= 0 ? "disabled" : ""} aria-label="Einen Punkt hinzufügen">+</button>
+                    </div>
+                    <button type="button" class="btn-quick-max" onclick="giveAllRemaining('${escapeHtml(d.id)}')" ${remaining <= 0 ? "disabled" : ""}>
+                        + Alle ${remaining}
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    const activeSelectedCount = Object.keys(allocatedPoints).filter(k => allocatedPoints[k] > 0).length;
+    const mySelBadge = document.getElementById("cntMySelection");
+    if (mySelBadge) mySelBadge.textContent = activeSelectedCount;
+}
+
+function changePoints(dishId, delta) {
+    const current = allocatedPoints[dishId] || 0;
+    const totalAllocated = Object.values(allocatedPoints).reduce((a, b) => a + b, 0);
+    const remaining = MAX_POINTS - totalAllocated;
+    if (delta > 0 && remaining <= 0) return;
+    if (delta < 0 && current <= 0) return;
+    const next = current + delta;
+    if (next <= 0) delete allocatedPoints[dishId];
+    else allocatedPoints[dishId] = next;
+    updatePointsBar();
+    renderDishes();
+}
+
+function giveAllRemaining(dishId) {
+    const totalAllocated = Object.values(allocatedPoints).reduce((a, b) => a + b, 0);
+    const remaining = MAX_POINTS - totalAllocated;
+    if (remaining <= 0) return;
+    allocatedPoints[dishId] = (allocatedPoints[dishId] || 0) + remaining;
+    updatePointsBar();
+    renderDishes();
+}
+
+function resetAllPoints() {
+    allocatedPoints = {};
+    updatePointsBar();
+    renderDishes();
+}
+
+function updatePointsBar() {
+    const totalAllocated = Object.values(allocatedPoints).reduce((a, b) => a + b, 0);
+    const remaining = MAX_POINTS - totalAllocated;
+    const circle = document.getElementById("circleRemaining");
+    const mainTxt = document.getElementById("txtPointsMain");
+    const subTxt = document.getElementById("txtPointsSub");
+    const btnSubmit = document.getElementById("btnSubmitVote");
+
+    circle.textContent = (userHasVoted && remaining === 0) ? "✓" : remaining;
+    circle.className = `points-circle ${remaining === 0 ? "empty" : ""}`;
+    circle.style.background = (userHasVoted && remaining === 0) ? "var(--brand-accent)" : "";
+
+    const actionVerb = userHasVoted ? "💾 Stimmen aktualisieren" : "🗳️ Stimmen abgeben";
+    btnSubmit.innerHTML = `${actionVerb} (${totalAllocated}/${MAX_POINTS})`;
+    btnSubmit.disabled = totalAllocated <= 0;
+
+    if (remaining === 0) {
+        mainTxt.textContent = `Alle ${MAX_POINTS} Punkte verteilt!`;
+        subTxt.textContent = userHasVoted
+            ? "Klicke auf „Stimmen aktualisieren“, um deine neue Verteilung zu speichern."
+            : "Klicke auf „Stimmen abgeben“ – danach wird sofort die Hitliste freigeschaltet!";
+    } else if (totalAllocated > 0) {
+        mainTxt.textContent = `Noch ${remaining} von ${MAX_POINTS} Punkten verfügbar`;
+        subTxt.textContent = `Du kannst weitere Punkte verteilen oder deine ${totalAllocated} Punkte schon einreichen.`;
+    } else {
+        mainTxt.textContent = `${MAX_POINTS} Punkte verfügbar`;
+        subTxt.textContent = "Verteile deine Punkte frei auf deine Lieblingsgerichte (auch Suppen & Desserts wählbar)";
+    }
+}
+
+function handleSearch(val) {
+    currentSearch = val.trim();
+    renderDishes();
+}
+
+function setCategoryFilter(cat, btnEl) {
+    currentFilterCat = cat;
+    showOnlyMySelection = false;
+    document.querySelectorAll("#categoryPills .filter-pill").forEach(p => p.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderDishes();
+}
+
+function toggleMySelection(btn) {
+    showOnlyMySelection = !showOnlyMySelection;
+    document.querySelectorAll("#categoryPills .filter-pill").forEach(p => p.classList.remove("active"));
+    if (showOnlyMySelection) {
+        btn.classList.add("active");
+    } else {
+        activateCategoryPill(currentFilterCat);
+    }
+    renderDishes();
+}
+
+function setSortMode(mode) {
+    currentSortMode = mode;
+    document.querySelectorAll(".sort-pill").forEach(p => p.classList.remove("active"));
+    const btn = document.getElementById("sortBtn_" + mode);
+    if (btn) btn.classList.add("active");
+    renderDishes();
+}
+
+function setLeaderboardFilter(cat, btnEl) {
+    currentLbFilterCat = cat;
+    document.querySelectorAll("#lbFilterRow .filter-pill").forEach(p => p.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderLeaderboard();
+}
+
+function switchView(mode) {
+    const vVoting = document.getElementById("viewVoting");
+    const vResults = document.getElementById("viewResults");
+    const btnVoting = document.getElementById("tabVoting");
+    const btnResults = document.getElementById("tabResults");
+
+    if (mode === "voting") {
+        vVoting.style.display = "block";
+        vResults.style.display = "none";
+        btnVoting.classList.add("active");
+        btnResults.classList.remove("active");
+        updatePointsBar();
+        renderDishes();
+    } else {
+        vVoting.style.display = "none";
+        vResults.style.display = "block";
+        btnVoting.classList.remove("active");
+        btnResults.classList.add("active");
+
+        if (!userHasVoted) {
+            document.getElementById("lockedBox").style.display = "block";
+            document.getElementById("unlockedLeaderboard").style.display = "none";
+        } else {
+            document.getElementById("lockedBox").style.display = "none";
+            document.getElementById("unlockedLeaderboard").style.display = "block";
+            renderLeaderboard();
+            if (Date.now() - lastVoteSubmitAt > 2000) {
+                syncLiveLeaderboardFromCloud();
+            }
+        }
+    }
+}
+
+function promptSubmitVote() {
+    const totalAllocated = Object.values(allocatedPoints).reduce((a, b) => a + b, 0);
+    if (totalAllocated <= 0) return;
+
+    const mTitle = document.getElementById("voteModalTitle");
+    const mText = document.getElementById("voteModalText");
+    if (userHasVoted) {
+        mTitle.textContent = "Stimmabgabe aktualisieren?";
+        mText.innerHTML = `Möchtest du deine Stimmpunkte für <strong>${escapeHtml(CURRENT_MONTH_LABEL)}</strong> auf diese neue Verteilung aktualisieren?`;
+    } else {
+        mTitle.textContent = "Stimmen jetzt abgeben?";
+        mText.innerHTML = `Du reichst deine Stimmpunkte für <strong>${escapeHtml(CURRENT_MONTH_LABEL)}</strong> ein. Sofort danach wird die aktuelle Hitliste für dich freigeschaltet!`;
+    }
+
+    const summaryBox = document.getElementById("modalDishSummary");
+    let htmlStr = "<ul style='padding-left: 18px; margin: 0;'>";
+    for (const [dId, pts] of Object.entries(allocatedPoints)) {
+        if (pts > 0) {
+            const dish = DISHES.find(d => d.id === dId);
+            const title = dish ? dish.titel : dId;
+            htmlStr += `<li style='margin-bottom: 4px;'><strong>${escapeHtml(title)}</strong>: <span style='color:var(--brand-green); font-weight:700;'>${pts} ${pts === 1 ? "Punkt" : "Punkte"}</span></li>`;
+        }
+    }
+    htmlStr += "</ul>";
+    summaryBox.innerHTML = htmlStr;
+    document.getElementById("voteModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("voteModal").style.display = "none";
+}
+
+async function executeSubmitVote() {
+    const btn = document.getElementById("btnConfirmSubmit");
+    btn.disabled = true;
+    btn.textContent = "Wird gespeichert...";
+
+    const wasVoted = userHasVoted;
+    const prevPoints = { ...userVoteSummary };
+    const nextPoints = { ...allocatedPoints };
+
+    // Optimistisches Delta berechnen (verhindert Doppelzählung bis Cloud-Antwort eintrifft!)
+    optimisticDelta = {};
+    const touchedIds = new Set([...Object.keys(prevPoints), ...Object.keys(nextPoints)]);
+    touchedIds.forEach(dId => {
+        const oldP = Number(prevPoints[dId] || 0);
+        const newP = Number(nextPoints[dId] || 0);
+        const diffP = newP - oldP;
+        const diffV = (newP > 0 ? 1 : 0) - (oldP > 0 ? 1 : 0);
+        if (diffP !== 0 || diffV !== 0) {
+            optimisticDelta[dId] = { pts: diffP, voters: diffV };
+        }
+    });
+
+    // Schlanke Payload: nur die gewählten Gerichte mit Metadaten mitschicken (schnell & < 2 KB)
+    const votedDishesMeta = Object.keys(nextPoints)
+        .filter(dId => nextPoints[dId] > 0)
+        .map(dId => DISHES.find(d => d.id === dId))
+        .filter(Boolean)
+        .map(d => ({
+            id: d.id,
+            titel: d.titel,
+            kategorie: d.kategorie,
+            beschreibung: d.beschreibung || ""
+        }));
+
+    const votePayload = {
+        voter_id: VOTER_ID,
+        month: CURRENT_MONTH,
+        max_points: MAX_POINTS,
+        timestamp: new Date().toISOString(),
+        points: nextPoints,
+        is_update: wasVoted,
+        dishes: votedDishesMeta
+    };
+
+    localStorage.setItem(STORAGE_KEY_TOKEN, VOTER_ID);
+    localStorage.setItem(STORAGE_KEY_POINTS, JSON.stringify(nextPoints));
+    userHasVoted = true;
+    userVoteSummary = { ...nextPoints };
+
+    // Lokaler Pool nur für autarken Offline-Modus ohne Google-Script-URL
+    let localVotes = {};
+    try { localVotes = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_VOTES) || "{}"); } catch (e) {}
+    localVotes[VOTER_ID] = { points: nextPoints, timestamp: votePayload.timestamp };
+    localStorage.setItem(STORAGE_KEY_LOCAL_VOTES, JSON.stringify(localVotes));
+
+    if (GOOGLE_SCRIPT_URL) {
+        lastVoteSubmitAt = Date.now();
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(votePayload)
+            });
+            setTimeout(syncLiveLeaderboardFromCloud, 2200);
+        } catch (err) {
+            console.warn("Cloud-Übertragung fehlgeschlagen (lokaler Stand aktiv):", err);
+        }
+    }
+
+    closeModal();
+    btn.disabled = false;
+    btn.textContent = "Ja, jetzt einreichen";
+
+    const sTitle = document.getElementById("successModalTitle");
+    const sText = document.getElementById("successModalText");
+    if (wasVoted) {
+        sTitle.textContent = "Stimmabgabe aktualisiert! 🎉";
+        sText.textContent = "Deine neue Punkteverteilung wurde gespeichert. Die Hitliste zeigt deinen aktuellen Stand.";
+    } else {
+        sTitle.textContent = "Vielen Dank für deine Stimme! 🎉";
+        sText.textContent = "Deine Stimmpunkte wurden gezählt. Die aktuelle Hitliste ist jetzt für dich freigeschaltet!";
+    }
+    document.getElementById("successModal").style.display = "flex";
+}
+
+function closeSuccessAndShowResults() {
+    document.getElementById("successModal").style.display = "none";
+    updatePointsBar();
+    switchView("results");
+}
+
+function renderLeaderboard() {
+    const lbContainer = document.getElementById("leaderboardList");
+    lbContainer.innerHTML = "";
+
+    const dishPointsMap = {};
+    const dishVotersMap = {};
+
+    if (cloudLeaderboard !== null) {
+        // Autoritativer Cloud-Stand + nur noch nicht bestätigtes Delta (NULL Doppelzählung!)
+        cloudLeaderboard.forEach(item => {
+            dishPointsMap[item.dish_id] = Number(item.punkte || 0);
+            dishVotersMap[item.dish_id] = Number(item.stimmen || 0);
+        });
+        for (const [dId, dObj] of Object.entries(optimisticDelta)) {
+            dishPointsMap[dId] = Math.max(0, (dishPointsMap[dId] || 0) + dObj.pts);
+            dishVotersMap[dId] = Math.max(0, (dishVotersMap[dId] || 0) + dObj.voters);
+        }
+    } else {
+        // Offline- / Export-Basis + lokale Stimme (ohne Cloud-Doppelzählung)
+        INITIAL_LEADERBOARD.forEach(item => {
+            dishPointsMap[item.dish_id] = Number(item.punkte || 0);
+            dishVotersMap[item.dish_id] = Number(item.stimmen || 0);
+        });
+        let localVotesPool = {};
+        try { localVotesPool = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_VOTES) || "{}"); } catch (e) {}
+        for (const vData of Object.values(localVotesPool)) {
+            const ptsObj = vData.points || {};
+            for (const [dId, pts] of Object.entries(ptsObj)) {
+                if (pts > 0) {
+                    dishPointsMap[dId] = (dishPointsMap[dId] || 0) + Number(pts);
+                    dishVotersMap[dId] = (dishVotersMap[dId] || 0) + 1;
+                }
+            }
+        }
+    }
+
+    // Banner mit eigener Stimme
+    const banner = document.getElementById("userVoteBanner");
+    const summaryText = document.getElementById("userVoteSummaryText");
+    if (userHasVoted && banner && summaryText) {
+        banner.style.display = "flex";
+        const myTotal = Object.values(userVoteSummary).reduce((a, b) => a + b, 0);
+        const myCount = Object.keys(userVoteSummary).filter(k => userVoteSummary[k] > 0).length;
+        summaryText.innerHTML = myTotal > 0
+            ? `<strong>${myTotal} von ${MAX_POINTS} Punkten</strong> verteilt auf <strong>${myCount}</strong> ${myCount === 1 ? "Gericht" : "Gerichte"}.`
+            : "Du hast aktuell noch keine Stimmpunkte vergeben.";
+    }
+
+    const filteredDishes = DISHES.filter(d => matchesCatFilter(d.kategorie, currentLbFilterCat));
+    let totalPoints = 0;
+    filteredDishes.forEach(d => { totalPoints += (dishPointsMap[d.id] || 0); });
+
+    let list = filteredDishes.map(d => {
+        const pts = dishPointsMap[d.id] || 0;
+        const voters = dishVotersMap[d.id] || 0;
+        const pct = totalPoints > 0 ? ((pts / totalPoints) * 100).toFixed(1) : "0.0";
+        return {
+            id: d.id,
+            titel: d.titel,
+            beschreibung: d.beschreibung,
+            kategorie: d.kategorie,
+            is_vegan: d.is_vegan,
+            punkte: pts,
+            stimmen: voters,
+            prozent: parseFloat(pct),
+            myPts: userVoteSummary[d.id] || 0
+        };
+    });
+
+    list.sort((a, b) => b.punkte - a.punkte || b.stimmen - a.stimmen || a.titel.localeCompare(b.titel, "de", { sensitivity: "base" }));
+
+    const withVotes = list.filter(x => x.punkte > 0);
+    const metaTxt = document.getElementById("leaderboardMetaText");
+    if (metaTxt) {
+        const voterHint = (cloudTotalVoters !== null && cloudTotalVoters > 0)
+            ? ` • ${cloudTotalVoters} Gäste diesen Monat`
+            : "";
+        metaTxt.textContent = `Vergebene Punkte in dieser Ansicht: ${totalPoints} • ${withVotes.length} Gerichte mit Stimmen${voterHint}`;
+    }
+
+    const maxPts = list.length > 0 ? Math.max(...list.map(x => x.punkte), 1) : 1;
+    // Zeige zuerst alle Gerichte mit Stimmen + maximal 30 weitere (damit die Liste übersichtlich bleibt)
+    const displayList = withVotes.length > 0
+        ? [...withVotes, ...list.filter(x => x.punkte === 0).slice(0, 25)]
+        : list.slice(0, 30);
+
+    displayList.forEach((item, idx) => {
+        const rank = idx + 1;
+        let medal = item.punkte > 0 ? `#${rank}` : "–";
+        let rankClass = "";
+        if (rank === 1 && item.punkte > 0) { medal = "🥇"; rankClass = "top-1"; }
+        else if (rank === 2 && item.punkte > 0) { medal = "🥈"; rankClass = "top-2"; }
+        else if (rank === 3 && item.punkte > 0) { medal = "🥉"; rankClass = "top-3"; }
+
+        const myVoteHtml = item.myPts > 0
+            ? `<span class="user-vote-tag">⭐ Deine Stimme: +${item.myPts}</span>`
+            : "";
+        const vegHtml = item.is_vegan ? `<span class="vegan-tag">🌱 Vegan</span>` : "";
+        const fillWidth = item.punkte > 0 ? (item.punkte / maxPts * 100).toFixed(1) : 0;
+
+        const row = document.createElement("div");
+        row.className = "leaderboard-item";
+        row.innerHTML = `
+            <div class="rank-badge ${rankClass}">${medal}</div>
+            <div class="dish-info-col">
+                <div class="dish-info-top">
+                    <span class="lb-title">${escapeHtml(item.titel)}</span>
+                    <span class="category-tag ${getCatClass(item.kategorie)}">${escapeHtml(item.kategorie)}</span>
+                    ${vegHtml}
+                    ${myVoteHtml}
+                </div>
+                ${item.beschreibung ? `<p class="lb-desc">${escapeHtml(item.beschreibung)}</p>` : ""}
+                <div class="progress-wrap">
+                    <div class="progress-bar-fill" style="width: ${fillWidth}%;"></div>
+                </div>
+            </div>
+            <div class="points-stats-col">
+                <span class="pts-val">${item.punkte}</span>
+                <span class="pts-sub">${item.stimmen} ${item.stimmen === 1 ? "Stimme" : "Stimmen"} (${item.prozent} %)</span>
+            </div>
+        `;
+        lbContainer.appendChild(row);
+    });
+}
+</script>
+</body>
+</html>
